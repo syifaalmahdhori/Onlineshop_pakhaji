@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+  <title>Kebijakan Privasi — Online Shop Pak Haji</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    html,body{background:#f8f9fa}
+    .navbar-brand i{color:var(--brand)}
+    .nav-cta .btn{border-radius:.75rem}
+    .page-header{background:#fff;border-bottom:1px solid #eef1f4}
+    .badge-soft{background:rgba(13,110,253,.08);color:#0b5ed7}
+    .toc-card,.content-card{border-radius:1rem;box-shadow:0 12px 28px rgba(0,0,0,.06);background:#fff}
+    .toc-card .list-group-item{border:0;padding:.6rem .75rem}
+    .toc-card .list-group-item a{text-decoration:none}
+    .section-title{scroll-margin-top:100px}
+    footer{background:#fff;border-top:1px solid #eef1f4}
+    /* mobile: cart button next to burger */
+    @media (max-width: 991.98px){
+      .nav-mobile-actions{display:flex; gap:.5rem; align-items:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-bag-check-fill"></i> Online Shop Pak Haji
+    </a>
+
+    <!-- Mobile actions: Cart + Burger -->
+    <div class="nav-mobile-actions d-lg-none ms-auto">
+      <button class="btn btn-outline-secondary position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+        <i class="bi bi-cart3"></i>
+        <span id="cartCountSm" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center w-100">
+        <!-- Search -->
+        <li class="nav-item flex-grow-1 my-2 my-lg-0 mx-lg-3">
+          <form class="d-flex" role="search" onsubmit="event.preventDefault(); doSearch();">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="searchInput" class="form-control" type="search" placeholder="Cari produk, kategori, merek..." aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Cari</button>
+            </div>
+          </form>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="index.html#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#keunggulan">Keunggulan</a></li>
+
+        <!-- Desktop Cart -->
+        <li class="nav-item ms-1 d-none d-lg-block">
+          <button class="btn btn-outline-secondary position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </li>
+
+        <!-- Akun -->
+        <li class="nav-item dropdown nav-cta ms-2">
+          <a class="btn btn-primary btn-rounded dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i>Akun
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">Profil Saya</a></li>
+            <li><a class="dropdown-item" href="orders.html">Pesanan Saya</a></li>
+            <li><a class="dropdown-item" href="product_add.html">Tambah Produk</a></li>
+            <li><a class="dropdown-item" href="product_list.html">List Produk</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="login.html">Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header py-3">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-1">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Kebijakan Privasi</li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <h1 class="h3 fw-bold m-0">Kebijakan Privasi</h1>
+      <span class="badge badge-soft">Terakhir diperbarui: <span id="lastUpdated"></span></span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container my-4 my-md-5">
+  <div class="row g-4">
+    <!-- TOC -->
+    <aside class="col-lg-4">
+      <div class="toc-card p-3 p-md-4 position-sticky" style="top:96px">
+        <h6 class="fw-bold mb-3">Daftar Isi</h6>
+        <div class="list-group">
+          <a href="#prinsip" class="list-group-item list-group-item-action">1. Prinsip Privasi</a>
+          <a href="#data-kami-kumpulkan" class="list-group-item list-group-item-action">2. Data yang Kami Kumpulkan</a>
+          <a href="#cara-pakai" class="list-group-item list-group-item-action">3. Cara Kami Menggunakan Data</a>
+          <a href="#dasar-hukum" class="list-group-item list-group-item-action">4. Dasar Hukum Pemrosesan</a>
+          <a href="#pihak-ketiga" class="list-group-item list-group-item-action">5. Berbagi ke Pihak Ketiga</a>
+          <a href="#cookies" class="list-group-item list-group-item-action">6. Cookies & Teknologi Serupa</a>
+          <a href="#penyimpanan" class="list-group-item list-group-item-action">7. Penyimpanan & Keamanan</a>
+          <a href="#hak-anda" class="list-group-item list-group-item-action">8. Hak-Hak Anda</a>
+          <a href="#anak" class="list-group-item list-group-item-action">9. Privasi Anak</a>
+          <a href="#lintas-batas" class="list-group-item list-group-item-action">10. Transfer Lintas Batas</a>
+          <a href="#perubahan" class="list-group-item list-group-item-action">11. Perubahan Kebijakan</a>
+          <a href="#kontak" class="list-group-item list-group-item-action">12. Kontak Kami</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="col-lg-8">
+      <div class="content-card p-3 p-md-4">
+        <p class="text-muted">Kebijakan Privasi ini menjelaskan bagaimana <strong>Online Shop Pak Haji</strong> mengumpulkan, menggunakan, menyimpan, melindungi, dan membagikan data pribadi Anda saat menggunakan situs dan layanan kami.</p>
+
+        <h5 id="prinsip" class="section-title mt-4">1. Prinsip Privasi</h5>
+        <ul>
+          <li>Transparan dan tujuan yang jelas.</li>
+          <li>Pengumpulan data seminimal mungkin yang diperlukan.</li>
+          <li>Keamanan data yang memadai.</li>
+          <li>Penghormatan terhadap hak-hak Anda atas data pribadi.</li>
+        </ul>
+
+        <h5 id="data-kami-kumpulkan" class="section-title mt-4">2. Data yang Kami Kumpulkan</h5>
+        <ul>
+          <li><strong>Data akun</strong>: nama, email, nomor telepon, sandi (ter-enkripsi).</li>
+          <li><strong>Data transaksi</strong>: alamat pengiriman, produk yang dibeli, metode pembayaran (tokenized/ditangani penyedia pembayaran), riwayat pesanan.</li>
+          <li><strong>Data teknis</strong>: alamat IP, jenis perangkat/peramban, log aktivitas, cookie ID.</li>
+          <li><strong>Data interaksi</strong>: ulasan, pesan ke CS, preferensi notifikasi.</li>
+        </ul>
+
+        <h5 id="cara-pakai" class="section-title mt-4">3. Cara Kami Menggunakan Data</h5>
+        <ul>
+          <li>Memproses pesanan, pengiriman, pengembalian, dan dukungan pelanggan.</li>
+          <li>Autentikasi, pencegahan penipuan, dan keamanan.</li>
+          <li>Personalisasi tampilan produk, promo, dan rekomendasi.</li>
+          <li>Analitik penggunaan untuk perbaikan layanan.</li>
+          <li>Komunikasi informasi transaksi, notifikasi, dan pemasaran (dengan persetujuan, jika diperlukan).</li>
+        </ul>
+
+        <h5 id="dasar-hukum" class="section-title mt-4">4. Dasar Hukum Pemrosesan</h5>
+        <ul>
+          <li><strong>Pelaksanaan kontrak</strong> (pemrosesan pesanan).</li>
+          <li><strong>Kepentingan yang sah</strong> (keamanan, peningkatan layanan).</li>
+          <li><strong>Persetujuan</strong> (newsletter/komunikasi pemasaran).</li>
+          <li><strong>Kewajiban hukum</strong> (perpajakan, akuntansi).</li>
+        </ul>
+
+        <h5 id="pihak-ketiga" class="section-title mt-4">5. Berbagi ke Pihak Ketiga</h5>
+        <ul>
+          <li><strong>Pembayaran</strong>: diproses oleh penyedia pembayaran yang patuh standar keamanan (mis. tokenisasi/PCI-DSS).</li>
+          <li><strong>Logistik</strong>: kurir untuk pengiriman dan pelacakan.</li>
+          <li><strong>Analitik & pemasaran</strong>: platform analitik dan kanal promosi (data teragregasi/pseudonim bila memungkinkan).</li>
+          <li>Kami tidak menjual data pribadi Anda.</li>
+        </ul>
+
+        <h5 id="cookies" class="section-title mt-4">6. Cookies & Teknologi Serupa</h5>
+        <ul>
+          <li>Cookie esensial untuk fungsi situs (login, keranjang).</li>
+          <li>Cookie kinerja/analitik untuk memahami penggunaan.</li>
+          <li>Anda dapat mengatur preferensi cookie melalui pengaturan peramban. Menonaktifkan cookie esensial dapat memengaruhi fungsi situs.</li>
+        </ul>
+
+        <h5 id="penyimpanan" class="section-title mt-4">7. Penyimpanan & Keamanan</h5>
+        <ul>
+          <li>Data disimpan selama diperlukan untuk tujuan yang dijelaskan, atau sebagaimana diwajibkan hukum.</li>
+          <li>Kami menerapkan kontrol keamanan yang wajar untuk melindungi data dari akses tidak sah, kehilangan, atau penyalahgunaan.</li>
+        </ul>
+
+        <h5 id="hak-anda" class="section-title mt-4">8. Hak-Hak Anda</h5>
+        <ul>
+          <li>Mengakses, memperbaiki, memperbarui, atau menghapus data pribadi tertentu.</li>
+          <li>Menolak/menarik persetujuan untuk komunikasi pemasaran.</li>
+          <li>Meminta salinan data (portabilitas) jika berlaku.</li>
+          <li>Mengeluh ke otoritas perlindungan data setempat jika diperlukan.</li>
+        </ul>
+
+        <h5 id="anak" class="section-title mt-4">9. Privasi Anak</h5>
+        <ul>
+          <li>Layanan tidak ditujukan untuk anak di bawah usia yang ditentukan oleh hukum setempat. Kami tidak dengan sengaja mengumpulkan data anak tanpa persetujuan orang tua/wali.</li>
+        </ul>
+
+        <h5 id="lintas-batas" class="section-title mt-4">10. Transfer Lintas Batas</h5>
+        <ul>
+          <li>Jika data diproses di luar Indonesia, kami akan memastikan perlindungan yang memadai sesuai hukum yang berlaku.</li>
+        </ul>
+
+        <h5 id="perubahan" class="section-title mt-4">11. Perubahan Kebijakan</h5>
+        <ul>
+          <li>Kebijakan Privasi ini dapat diperbarui sewaktu-waktu. Tanggal “Terakhir diperbarui” di bagian atas akan disesuaikan.</li>
+        </ul>
+
+        <h5 id="kontak" class="section-title mt-4">12. Kontak Kami</h5>
+        <p>Untuk pertanyaan/permintaan terkait privasi, hubungi:</p>
+        <ul class="mb-0">
+          <li>Email: <a href="mailto:support@pakhaji.shop">support@pakhaji.shop</a></li>
+          <li>WhatsApp: +62 812-8091-9940</li>
+          <li>Alamat: Bekasi, Indonesia</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-4">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-2 text-muted">
+      <i class="bi bi-bag-check-fill text-primary"></i>
+      <small>© <span id="year"></span> Online Shop Pak Haji. All rights reserved.</small>
+    </div>
+    <div class="d-flex gap-3">
+      <a class="text-decoration-none" href="privacy.html">Kebijakan Privasi</a>
+      <a class="text-decoration-none" href="terms.html">Syarat & Ketentuan</a>
+      <a class="text-decoration-none" href="login.html">Masuk</a>
+    </div>
+  </div>
+</footer>
+
+<!-- OFFCANVAS CART -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasCartLabel"><i class="bi bi-cart3 me-2"></i>Keranjang</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItems" class="mb-3"></div>
+    <div class="mt-auto">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>Total</strong>
+        <strong id="cartTotal">Rp0</strong>
+      </div>
+      <a href="checkout.html" class="btn btn-primary w-100 disabled" id="checkoutBtn"><i class="bi bi-bag-check me-1"></i>Checkout</a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1200;">
+  <div id="toastCart" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle me-2"></i>Produk masuk keranjang</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ===== Tahun & Last updated =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const LAST_UPDATED = '28 Oktober 2025';
+  document.getElementById('lastUpdated').textContent = LAST_UPDATED;
+
+  // ===== Search redirect =====
+  function doSearch(){
+    const q = (document.getElementById('searchInput').value||'').trim();
+    try { localStorage.setItem('global_search_query', q); } catch(e){}
+    window.location.href = 'index.html#produk';
+  }
+
+  // ===== Cart (localStorage) =====
+  const CART_KEY='cart_items';
+  const fmtRp = n => 'Rp' + (n||0).toLocaleString('id-ID');
+
+  function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||'[]'); }catch{ return []; } }
+  function saveCart(v){ try{ localStorage.setItem(CART_KEY, JSON.stringify(v)); }catch{} }
+  function cartTotal(arr){ return arr.reduce((s,i)=>s+i.price*i.qty,0); }
+
+  function updateCartBadge(){
+    const cart = loadCart();
+    const count = cart.reduce((s,i)=>s+i.qty,0);
+    const badgeLg = document.getElementById('cartCount');
+    const badgeSm = document.getElementById('cartCountSm');
+    if (badgeLg) badgeLg.textContent = count;
+    if (badgeSm) badgeSm.textContent = count;
+  }
+
+  function renderCart(){
+    const cart = loadCart();
+    const list = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    if(!list || !totalEl) return;
+
+    if(cart.length===0){
+      list.innerHTML = '<div class="text-center text-muted">Keranjang kosong</div>';
+      totalEl.textContent = 'Rp0';
+      if (checkoutBtn) checkoutBtn.classList.add('disabled');
+      return;
+    }
+
+    list.innerHTML = cart.map((i,idx)=>`
+      <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+        <div class="d-flex align-items-center gap-2">
+          ${i.img ? `<img src="${i.img}" alt="" class="rounded" style="width:44px;height:44px;object-fit:cover">` : ''}
+          <div>
+            <div class="fw-semibold">${i.name}</div>
+            <div class="small text-muted">${i.qty} × ${fmtRp(i.price)}</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, -1)"><i class="bi bi-dash"></i></button>
+          <span class="small text-muted">${i.qty}</span>
+          <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, 1)"><i class="bi bi-plus"></i></button>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${idx})"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>
+    `).join('');
+
+    totalEl.textContent = fmtRp(cartTotal(cart));
+    if (checkoutBtn) checkoutBtn.classList.remove('disabled');
+  }
+
+  function changeQty(index, delta){
+    const cart = loadCart();
+    if(!cart[index]) return;
+    cart[index].qty = Math.max(1, cart[index].qty + delta);
+    saveCart(cart); updateCartBadge(); renderCart();
+  }
+  function removeItem(index){
+    const cart = loadCart();
+    cart.splice(index,1);
+    saveCart(cart); updateCartBadge(); renderCart();
+  }
+
+  // Init
+  updateCartBadge();
+  renderCart();
+
+  // Smooth jump for TOC links
+  document.querySelectorAll('a.list-group-item').forEach(a=>{
+    a.addEventListener('click', (e)=>{
+      const href = a.getAttribute('href')||'';
+      if(href.startsWith('#')){
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', href);
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    html,body{background:#f8f9fa; overflow-x:hidden;}
+    .navbar-brand i{color:var(--brand)}
+    .nav-cta .btn{border-radius:.75rem}
+
+    .page-header{background:#fff;border-bottom:1px solid #eef1f4}
+    .stat-card{border-radius:1rem; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    .orders-card{border-radius:1rem; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    .badge-soft{background:rgba(13,110,253,.08);color:#0b5ed7}
+    .status-badge{font-weight:600}
+    .order-row{border-bottom:1px dashed #eee}
+    .order-row:last-child{border-bottom:0}
+    .empty{border:2px dashed #e9ecef; border-radius:1rem; background:#fff}
+    .table-responsive::-webkit-scrollbar{height:8px}
+    .table-responsive::-webkit-scrollbar-thumb{background:#dee2e6;border-radius:8px}
+    @media (max-width: 767.98px){
+      .hide-mobile{display:none;}
+    }

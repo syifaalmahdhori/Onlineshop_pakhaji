@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+  <title>Pesanan Saya — Online Shop Pak Haji</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- BRAND -->
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <i class="bi bi-bag-check-fill"></i> Online Shop Pak Haji
+    </a>
+
+    <!-- MOBILE RIGHT: Cart + Burger (HANYA MOBILE) -->
+    <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+      <!-- Cart Mobile -->
+      <button class="btn btn-outline-secondary position-relative"
+              data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+        <i class="bi bi-cart3"></i>
+        <span id="cartCountSm" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+      </button>
+      <!-- Burger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center w-100">
+        <!-- Search -->
+        <li class="nav-item flex-grow-1 my-2 my-lg-0 mx-lg-3">
+          <form class="d-flex" role="search" onsubmit="event.preventDefault(); doSearch();">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="searchInput" class="form-control" type="search" placeholder="Cari produk, kategori, merek..." aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Cari</button>
+            </div>
+          </form>
+        </li>
+
+        <!-- Menu biasa -->
+        <li class="nav-item"><a class="nav-link" href="#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+
+        <!-- Login -->
+        <li class="nav-item nav-cta ms-lg-3">
+          <a class="btn btn-outline-primary btn-rounded me-2" href="login.html">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+          </a>
+        </li>
+
+        <!-- Cart DESKTOP (disembunyikan di mobile) -->
+        <li class="nav-item ms-1 d-none d-lg-block">
+          <button class="btn btn-outline-secondary position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </li>
+
+        <!-- Akun -->
+        <li class="nav-item dropdown nav-cta ms-2">
+          <a class="btn btn-primary btn-rounded dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i>Akun
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">Profil Saya</a></li>
+            <li><a class="dropdown-item" href="orders.html">Pesanan Saya</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="login.html">Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- HEADER -->
+  <div class="page-header py-3">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Pesanan</li>
+        </ol>
+      </nav>
+      <h1 class="h3 fw-bold m-0">Pesanan Saya</h1>
+    </div>
+  </div>
+
+  <main class="container my-4 my-md-5">
+    <!-- STAT -->
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3">
+          <div class="text-muted small">Total Pesanan</div>
+          <div id="statTotal" class="h4 fw-bold mb-0">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3">
+          <div class="text-muted small">Menunggu Bayar</div>
+          <div id="statUnpaid" class="h4 fw-bold mb-0">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3">
+          <div class="text-muted small">Dikirim</div>
+          <div id="statShipped" class="h4 fw-bold mb-0">0</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card p-3">
+          <div class="text-muted small">Selesai</div>
+          <div id="statDone" class="h4 fw-bold mb-0">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="orders-card p-3 p-md-4 mb-3">
+      <div class="row g-2 g-md-3 align-items-end">
+        <div class="col-sm-6 col-md-3">
+          <label class="form-label small text-muted">Status</label>
+          <select id="filterStatus" class="form-select">
+            <option value="">Semua Status</option>
+            <option value="UNPAID">Menunggu Bayar</option>
+            <option value="PROCESSING">Diproses</option>
+            <option value="SHIPPED">Dikirim</option>
+            <option value="DELIVERED">Selesai</option>
+            <option value="CANCELLED">Dibatalkan</option>
+          </select>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <label class="form-label small text-muted">Tanggal dari</label>
+          <input id="filterFrom" type="date" class="form-control">
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <label class="form-label small text-muted">Tanggal sampai</label>
+          <input id="filterTo" type="date" class="form-control">
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <label class="form-label small text-muted">Cari (ID/Produk)</label>
+          <div class="input-group">
+            <input id="filterQuery" type="text" class="form-control" placeholder="Contoh: #INV-2025-001">
+            <button id="btnSearch" class="btn btn-primary"><i class="bi bi-search"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST PESANAN -->
+    <div class="orders-card">
+      <!-- Desktop: tabel -->
+      <div class="table-responsive hide-mobile">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="min-width:160px;">ID Pesanan</th>
+              <th>Tanggal</th>
+              <th>Item</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th class="text-end" style="min-width:140px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+      <!-- Mobile: kartu -->
+      <div class="d-md-none p-3" id="ordersCards"></div>
+
+      <!-- Empty state -->
+      <div class="p-4 text-center empty d-none" id="emptyState">
+        <div class="display-6 mb-2">🛍️</div>
+        <h5 class="mb-1">Belum ada pesanan</h5>
+        <p class="text-muted mb-3">Yuk mulai belanja dan nikmati promo menarik.</p>
+        <a href="index.html#produk" class="btn btn-primary"><i class="bi bi-cart-plus me-2"></i>Belanja Sekarang</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <i class="bi bi-bag-check-fill text-primary"></i>
+        <small>© <span id="year"></span> Online Shop Pak Haji. All rights reserved.</small>
+      </div>
+      <div class="d-flex gap-3">
+      <a class="text-decoration-none" href="privacy.html">Kebijakan Privasi</a>
+      <a class="text-decoration-none" href="terms.html">Syarat & Ketentuan</a>
+      <a class="text-decoration-none" href="login.html">Masuk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OFFCANVAS DETAIL -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="orderDetail" aria-labelledby="orderDetailLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="orderDetailLabel">Detail Pesanan</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="detailContent">Memuat…</div>
+    </div>
+  </div>
+
+  <!-- OFFCANVAS CART (sinkron dengan index) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasCartLabel"><i class="bi bi-cart3 me-2"></i>Keranjang</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="mb-3"></div>
+      <div class="mt-auto">
+        <div class="d-flex justify-content-between mb-2">
+          <strong>Total</strong>
+          <strong id="cartTotal">Rp0</strong>
+        </div>
+        <a href="checkout.html" class="btn btn-primary w-100 disabled" id="checkoutBtn"><i class="bi bi-bag-check me-1"></i>Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST SUKSES (siaga jika halaman ini nanti punya add-to-cart) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1200;">
+    <div id="toastCart" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body"><i class="bi bi-check-circle me-2"></i>Produk masuk keranjang</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Tahun footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ======= Data dummy (ganti dengan fetch API di production) =======
+    const ORDERS = [
+      {
+        id: "#INV-2025-001", date: "2025-10-20",
+        items: [
+          {name:"Sajadah Premium", qty:1, price:149000},
+          {name:"Mukena Katun", qty:1, price:199000},
+        ],
+        shipping: 20000, discount: 10000, status: "UNPAID",
+        address: "Jl. Mawar No.1, Bekasi",
+        courier: "JNE REG", awb: null, payment: "VA BNI"
+      },
+      {
+        id: "#INV-2025-002", date: "2025-10-21",
+        items: [{name:"Blender Dapur", qty:1, price:249000}],
+        shipping: 25000, discount: 0, status: "PROCESSING",
+        address: "Jl. Kenanga No.2, Bekasi",
+        courier: "SiCepat", awb: null, payment: "COD"
+      },
+      {
+        id: "#INV-2025-003", date: "2025-10-22",
+        items: [{name:"Sepatu Kasual", qty:1, price:279000}],
+        shipping: 25000, discount: 15000, status: "SHIPPED",
+        address: "Jl. Melati No.3, Bekasi",
+        courier: "J&T", awb: "JT1234567890", payment: "QRIS"
+      },
+      {
+        id: "#INV-2025-004", date: "2025-10-23",
+        items: [{name:"Gamis Modern", qty:1, price:350000}],
+        shipping: 20000, discount: 0, status: "DELIVERED",
+        address: "Jl. Anggrek No.4, Bekasi",
+        courier: "AnterAja", awb: "AA9988776655", payment: "Transfer BCA"
+      },
+      {
+        id: "#INV-2025-005", date: "2025-10-18",
+        items: [{name:"Tas Laptop", qty:1, price:280000}],
+        shipping: 22000, discount: 0, status: "CANCELLED",
+        address: "Jl. Dahlia No.5, Bekasi",
+        courier: "Pos Indonesia", awb: null, payment: "VA Mandiri"
+      }
+    ];
+
+    // Simpan ke localStorage agar persist saat reload (opsional)
+    if (!localStorage.getItem('orders_data')) {
+      localStorage.setItem('orders_data', JSON.stringify(ORDERS));
+    }
+    let orders = JSON.parse(localStorage.getItem('orders_data')||'[]');
+
+    // ======= Helpers =======
+    const rupiah = v => v.toLocaleString('id-ID');
+    const totalOrder = o => o.items.reduce((s,i)=>s+i.price*i.qty,0) + (o.shipping||0) - (o.discount||0);
+    const statusLabel = (s) => ({
+      UNPAID:   '<span class="badge text-bg-warning-subtle text-warning-emphasis status-badge">Menunggu Bayar</span>',
+      PROCESSING:'<span class="badge text-bg-secondary status-badge">Diproses</span>',
+      SHIPPED:  '<span class="badge text-bg-info text-dark status-badge">Dikirim</span>',
+      DELIVERED:'<span class="badge text-bg-success status-badge">Selesai</span>',
+      CANCELLED:'<span class="badge text-bg-danger status-badge">Dibatalkan</span>'
+    }[s] || s);
+
+    function updateStats(list){
+      document.getElementById('statTotal').textContent = list.length;
+      document.getElementById('statUnpaid').textContent = list.filter(o=>o.status==='UNPAID').length;
+      document.getElementById('statShipped').textContent = list.filter(o=>o.status==='SHIPPED').length;
+      document.getElementById('statDone').textContent = list.filter(o=>o.status==='DELIVERED').length;
+    }
+
+    // ======= Render =======
+    const tbody = document.getElementById('ordersTableBody');
+    const cards = document.getElementById('ordersCards');
+    const empty = document.getElementById('emptyState');
+
+    function render(list){
+      updateStats(list);
+      const has = list.length>0;
+      empty.classList.toggle('d-none', has);
+
+      // Desktop table
+      tbody.innerHTML = list.map(o=>`
+        <tr>
+          <td>
+            <div class="fw-semibold">${o.id}</div>
+            <div class="small text-muted">${o.courier}${o.awb? ' • '+o.awb:''}</div>
+          </td>
+          <td>${new Date(o.date).toLocaleDateString('id-ID')}</td>
+          <td>
+            ${o.items.map(i=>`${i.qty}× ${i.name}`).join('<br>')}
+          </td>
+          <td class="fw-semibold">Rp ${rupiah(totalOrder(o))}</td>
+          <td>${statusLabel(o.status)}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button class="btn btn-sm btn-outline-primary" onclick='openDetail(${JSON.stringify(o.id)})'>
+                <i class="bi bi-list-ul me-1"></i>Detail
+              </button>
+              ${actionButton(o)}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      // Mobile cards
+      cards.innerHTML = list.map(o=>`
+        <div class="order-row py-3">
+          <div class="d-flex justify-content-between">
+            <div class="fw-semibold">${o.id}</div>
+            <div>${statusLabel(o.status)}</div>
+          </div>
+          <div class="text-muted small mb-1">${new Date(o.date).toLocaleDateString('id-ID')} • ${o.courier}${o.awb? ' • '+o.awb:''}</div>
+          <div class="mb-1">${o.items.map(i=>`${i.qty}× ${i.name}`).join(', ')}</div>
+          <div class="fw-semibold mb-2">Rp ${rupiah(totalOrder(o))}</div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-primary" onclick='openDetail(${JSON.stringify(o.id)})'><i class="bi bi-list-ul me-1"></i>Detail</button>
+            ${actionButton(o, true)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function actionButton(o, isMobile=false){
+      const cls = isMobile ? 'btn btn-sm' : 'btn btn-sm';
+      if (o.status==='UNPAID') return `<a href="#" class="${cls} btn-success"><i class="bi bi-wallet2 me-1"></i>Bayar</a>`;
+      if (o.status==='PROCESSING') return `<button class="${cls} btn-outline-danger" onclick='cancelOrder(${JSON.stringify(o.id)})'><i class="bi bi-x-circle me-1"></i>Batalkan</button>`;
+      if (o.status==='SHIPPED') return `<a href="#" class="${cls} btn-info text-white"><i class="bi bi-truck me-1"></i>Lacak</a>`;
+      if (o.status==='DELIVERED') return `<a href="#" class="${cls} btn-outline-secondary"><i class="bi bi-arrow-repeat me-1"></i>Beli Lagi</a>`;
+      return '';
+    }
+
+    // ======= Filter logic =======
+    const fStatus = document.getElementById('filterStatus');
+    const fFrom = document.getElementById('filterFrom');
+    const fTo = document.getElementById('filterTo');
+    const fQuery = document.getElementById('filterQuery');
+    document.getElementById('btnSearch').addEventListener('click', (e)=>{ e.preventDefault(); applyFilter(); });
+    [fStatus,fFrom,fTo,fQuery].forEach(el=>el.addEventListener('change', applyFilter));
+
+    function applyFilter(){
+      const s = fStatus.value;
+      const q = fQuery.value.trim().toLowerCase();
+      const d1 = fFrom.value ? new Date(fFrom.value) : null;
+      const d2 = fTo.value ? new Date(fTo.value) : null;
+
+      const filtered = orders.filter(o=>{
+        if (s && o.status!==s) return false;
+        const od = new Date(o.date);
+        if (d1 && od < d1) return false;
+        if (d2 && od > new Date(d2.getFullYear(), d2.getMonth(), d2.getDate(), 23,59,59)) return false;
+        if (q){
+          const hay = [
+            o.id.toLowerCase(),
+            o.items.map(i=>i.name.toLowerCase()).join(' ')
+          ].join(' ');
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      render(filtered);
+    }
+
+    // ======= Detail offcanvas =======
+    function openDetail(orderId){
+      const o = orders.find(x=>x.id===orderId);
+      if(!o) return;
+      const itemsHtml = o.items.map(i=>`
+        <tr>
+          <td>${i.name}</td>
+          <td class="text-center">${i.qty}</td>
+          <td class="text-end">Rp ${rupiah(i.price)}</td>
+          <td class="text-end">Rp ${rupiah(i.price*i.qty)}</td>
+        </tr>
+      `).join('');
+
+      const subtotal = o.items.reduce((s,i)=>s+i.price*i.qty,0);
+      const content = `
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div>
+            <div class="fw-bold">${o.id}</div>
+            <div class="small text-muted">${new Date(o.date).toLocaleString('id-ID')}</div>
+          </div>
+          <div>${statusLabel(o.status)}</div>
+        </div>
+
+        <div class="mb-3 small">
+          <div><span class="text-muted">Alamat:</span> ${o.address}</div>
+          <div><span class="text-muted">Pengiriman:</span> ${o.courier}${o.awb? ' • '+o.awb:''}</div>
+          <div><span class="text-muted">Pembayaran:</span> ${o.payment}</div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead class="table-light">
+              <tr><th>Produk</th><th class="text-center">Qty</th><th class="text-end">Harga</th><th class="text-end">Subtotal</th></tr>
+            </thead>
+            <tbody>${itemsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <div class="w-100" style="max-width:360px">
+            <div class="d-flex justify-content-between"><span class="text-muted">Subtotal</span><span>Rp ${rupiah(subtotal)}</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Ongkir</span><span>Rp ${rupiah(o.shipping||0)}</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted">Diskon</span><span>- Rp ${rupiah(o.discount||0)}</span></div>
+            <hr class="my-2">
+            <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>Rp ${rupiah(totalOrder(o))}</span></div>
+          </div>
+        </div>
+
+        ${o.status==='SHIPPED' || o.status==='DELIVERED' ? `
+        <hr>
+        <div class="small">
+          <div class="fw-semibold mb-1">Timeline Pengiriman</div>
+          <ul class="list-unstyled">
+            <li class="mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Paket dikirim oleh seller</li>
+            <li class="mb-1"><i class="bi bi-truck me-1"></i>Dalam perjalanan — ${o.courier}</li>
+            ${o.status==='DELIVERED' ? '<li class="mb-1"><i class="bi bi-house-door me-1"></i>Pesanan diterima</li>' : ''}
+          </ul>
+        </div>` : ''}
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak</button>
+          ${actionButton(o)}
+        </div>
+      `;
+      document.getElementById('detailContent').innerHTML = content;
+      const off = new bootstrap.Offcanvas('#orderDetail');
+      off.show();
+    }
+    window.openDetail = openDetail;
+
+    // Batalkan (dummy)
+    function cancelOrder(orderId){
+      const idx = orders.findIndex(x=>x.id===orderId);
+      if (idx<0) return;
+      if (!confirm('Yakin batalkan pesanan ini?')) return;
+      orders[idx].status = 'CANCELLED';
+      localStorage.setItem('orders_data', JSON.stringify(orders));
+      applyFilter();
+    }
+    window.cancelOrder = cancelOrder;
+
+    // ======= Navbar Search -> pakai filterQuery =======
+    function doSearch(){
+      const q = (document.getElementById('searchInput').value||'').trim();
+      const fq = document.getElementById('filterQuery');
+      fq.value = q;
+      applyFilter();
+      // fokus ke daftar
+      document.querySelector('.orders-card')?.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    window.doSearch = doSearch;
+
+    // ======= Offcanvas Cart (sinkron dengan index) =======
+    const CART_KEY = 'cart_items';
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+    const fmtRp = n => 'Rp' + (n||0).toLocaleString('id-ID');
+    function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+    function cartTotal(){ return cart.reduce((s,i)=>s + i.price*i.qty, 0); }
+    function updateCartBadge(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const badgeLg = document.getElementById('cartCount');   // desktop
+  const badgeSm = document.getElementById('cartCountSm'); // mobile
+  if (badgeLg) badgeLg.textContent = count;
+  if (badgeSm) badgeSm.textContent = count;
+}
+    function renderCart(){
+      const list = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if(!list) return;
+
+      if(cart.length===0){
+        list.innerHTML = '<div class="text-center text-muted">Keranjang kosong</div>';
+        totalEl.textContent = 'Rp0';
+        checkoutBtn.classList.add('disabled');
+        return;
+      }
+      list.innerHTML = cart.map((i,idx)=>`
+        <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+          <div>
+            <div class="fw-semibold">${i.name}</div>
+            <div class="small text-muted">${i.qty} × ${fmtRp(i.price)}</div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, -1)"><i class="bi bi-dash"></i></button>
+            <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, 1)"><i class="bi bi-plus"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${idx})"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+      totalEl.textContent = fmtRp(cartTotal());
+      checkoutBtn.classList.remove('disabled');
+    }
+    function changeQty(i, d){
+      cart[i].qty = Math.max(1, cart[i].qty + d);
+      saveCart(); updateCartBadge(); renderCart();
+    }
+    function removeItem(i){
+      cart.splice(i,1);
+      saveCart(); updateCartBadge(); renderCart();
+    }
+    window.changeQty = changeQty;
+    window.removeItem = removeItem;
+
+    // Init render awal
+    updateCartBadge(); renderCart();
+
+    // Inisialisasi tampilan pesanan
+    render(orders);
+  </script>
+</body>
+</html>

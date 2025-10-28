@@ -1,0 +1,65 @@
+    html, body { height: 100%; overflow-x: hidden; background-color: #f8f9fa; }
+
+    .left {
+      background-image: url('image/cover_login.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 40vh;
+    }
+    .overlay { background: linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.25));width:100%;height:100%; }
+
+    .right {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem;
+      overflow: hidden;
+      background: linear-gradient(90deg,#ffffff 0%,#f8f9fa 100%);
+    }
+
+    .login-card {
+      width:100%;max-width:480px;background:#fff;border-radius:1rem;
+      box-shadow:0 14px 40px rgba(0,0,0,.08);
+      padding:2.2rem;position:relative;z-index:2;
+    }
+
+    .brand {
+      font-weight:700;letter-spacing:.3px;
+      display:flex;align-items:center;justify-content:center;gap:.55rem;
+    }
+    .brand i {font-size:1.9rem;color:#0d6efd;}
+
+    .form-control,.form-select{padding:0.9rem 1.1rem;font-size:1.08rem;border-radius:0.7rem;}
+    .input-group-text,.btn{font-size:1.08rem;padding:0.85rem 1.1rem;border-radius:0.7rem;}
+    .btn-primary{font-weight:600;}
+
+    /* ===== Ikon latar versi smooth ===== */
+    .bg-icons { position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .bg-icon-wrap {
+      position:absolute;
+      will-change: transform;
+      animation: driftX var(--dur, 18s) var(--ease, cubic-bezier(.4,0,.2,1)) var(--delay, 0s) infinite alternate;
+      transform: translate3d(0,0,0);
+    }
+    .bg-icon {
+      position: relative;
+      color:#0d6efd; opacity:.10;
+      font-size: clamp(40px, 5.2vw, 76px);
+      filter: drop-shadow(0 6px 10px rgba(13,110,253,.08));
+      will-change: transform;
+      animation: bobY calc(var(--dur, 18s) * .65) var(--ease, cubic-bezier(.4,0,.2,1)) var(--delay, 0s) infinite alternate;
+      transform: translate3d(0,0,0);
+      text-shadow: 0 0 6px rgba(13,110,253,.06);
+    }
+    @keyframes driftX {
+      from { transform: translate3d(calc(var(--dx, 12px) * -1), 0, 0) rotate(0deg); }
+      to   { transform: translate3d(var(--dx, 12px), 0, 0) rotate(var(--rot, 4deg)); }
+    }
+    @keyframes bobY {
+      from { transform: translate3d(0, calc(var(--dy, 8px) * -1), 0); }
+      to   { transform: translate3d(0, var(--dy, 8px), 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-icon-wrap, .bg-icon { animation: none !important; }
+    }
+    @media(max-width:767.98px){.bg-icons{display:none;}}

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+  <title>Profil Saya — Online Shop Pak Haji</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="css/profile.css" rel="stylesheet" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-bag-check-fill"></i> Online Shop Pak Haji
+    </a>
+
+    <!-- MOBILE RIGHT: Cart + Burger -->
+    <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+      <!-- Cart Mobile -->
+      <button class="btn btn-outline-secondary position-relative"
+              data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+        <i class="bi bi-cart3"></i>
+        <span id="cartCountSm" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+      </button>
+      <!-- Burger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center w-100">
+        <!-- Search -->
+        <li class="nav-item flex-grow-1 my-2 my-lg-0 mx-lg-3">
+          <form class="d-flex" role="search" onsubmit="event.preventDefault(); doSearch();">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="searchInput" class="form-control" type="search" placeholder="Cari produk, kategori, merek..." aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Cari</button>
+            </div>
+          </form>
+        </li>
+        <!-- Menu -->
+        <li class="nav-item"><a class="nav-link" href="index.html#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#keunggulan">Keunggulan</a></li>
+        <!-- Login -->
+        <li class="nav-item nav-cta ms-lg-3">
+          <a class="btn btn-outline-primary btn-rounded me-2" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a>
+        </li>
+        <!-- Cart DESKTOP (hidden on mobile) -->
+        <li class="nav-item ms-1 d-none d-lg-block">
+          <button class="btn btn-outline-secondary position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </li>
+        <!-- Akun -->
+        <li class="nav-item dropdown nav-cta ms-2">
+          <a class="btn btn-primary btn-rounded dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i>Akun
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item active" href="profile.html">Profil Saya</a></li>
+            <li><a class="dropdown-item" href="orders.html">Pesanan Saya</a></li>
+            <li><a class="dropdown-item" href="product_add.html">Tambah Produk</a></li>
+            <li><a class="dropdown-item" href="product_list.html">List Produk</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="login.html">Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <!-- HEADER -->
+  <div class="page-header py-3">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Profil</li>
+        </ol>
+      </nav>
+      <h1 class="h3 fw-bold m-0">Profil Saya</h1>
+    </div>
+  </div>
+
+  <main class="container my-4 my-md-5">
+    <div class="row g-4">
+      <!-- Kiri: kartu profil + keamanan -->
+      <div class="col-lg-4">
+        <div class="card profile-card">
+          <div class="card-body text-center p-4">
+            <img id="avatar" class="avatar mb-3" src="image/profile.png?v=1" alt="Foto Profil"
+                 onerror="this.onerror=null;this.src='https://via.placeholder.com/100?text=User';"/>
+            <h5 id="nameText" class="mb-1">Syifa Almahdhori</h5>
+            <div class="text-muted small mb-3" id="emailText">syifaalmahdhori@gmail.com</div>
+            <span class="badge badge-soft"><i class="bi bi-stars me-1"></i> Member Aktif</span>
+            <hr class="my-4">
+            <div class="d-grid gap-2">
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editModal">
+                <i class="bi bi-pencil-square me-2"></i>Edit Profil
+              </button>
+              <label class="btn btn-outline-secondary mb-0" for="avatarInput">
+                <i class="bi bi-image me-2"></i>Ganti Foto
+              </label>
+              <input id="avatarInput" type="file" accept="image/*" class="d-none">
+              <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#passwordModal">
+                <i class="bi bi-shield-lock me-2"></i>Ubah Kata Sandi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card profile-card mt-4">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-2">Keamanan</h5>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="small text-muted">Terakhir diubah: <span id="pwdLastChange">-</span></div>
+              <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#passwordModal">
+                <i class="bi bi-shield-lock me-1"></i> Ubah Sandi
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: info, alamat, ringkasan -->
+      <div class="col-lg-8">
+        <div class="card profile-card">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Informasi Pribadi</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item px-0">
+                <div class="label">Nama Lengkap</div>
+                <div id="nameDetail" class="fw-semibold">Syifa Almahdhori</div>
+              </li>
+              <li class="list-group-item px-0">
+                <div class="label">Email</div>
+                <div id="emailDetail" class="fw-semibold">syifaalmahdhori@gmail.com</div>
+              </li>
+              <li class="list-group-item px-0">
+                <div class="label">Nomor Telepon</div>
+                <div id="phoneDetail" class="fw-semibold">+62 812-8091-9940</div>
+              </li>
+              <li class="list-group-item px-0">
+                <div class="label">Alamat Utama</div>
+                <div id="primaryAddress" class="fw-semibold text-muted">Belum ada alamat</div>
+              </li>
+              <li class="list-group-item px-0">
+                <div class="label">Tanggal Bergabung</div>
+                <div id="joinDetail" class="fw-semibold">1 Februari 2023</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Kelola Alamat -->
+        <div class="card profile-card mt-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold m-0">Alamat Saya</h5>
+              <button class="btn btn-sm btn-primary" onclick="openAddressModal()">
+                <i class="bi bi-plus-lg me-1"></i>Tambah Alamat
+              </button>
+            </div>
+            <div id="addressList" class="vstack gap-2"></div>
+            <div id="addressEmpty" class="text-center text-muted py-4 d-none">
+              Belum ada alamat. Tambahkan alamat pengiriman Anda.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan -->
+        <div class="card profile-card mt-4">
+          <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Ringkasan Akun</h5>
+            <div class="row g-3">
+              <div class="col-sm-6 col-xl-3">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="text-muted small">Pesanan</div>
+                  <div class="h4 mb-0 fw-bold">12</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="text-muted small">Wishlist</div>
+                  <div class="h4 mb-0 fw-bold">5</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="text-muted small">Poin</div>
+                  <div class="h4 mb-0 fw-bold">120</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="p-3 bg-white border rounded-3 h-100">
+                  <div class="text-muted small">Voucher</div>
+                  <div class="h4 mb-0 fw-bold">3</div>
+                </div>
+              </div>
+            </div>
+            <a href="orders.html" class="btn btn-outline-primary btn-sm mt-3"><i class="bi bi-bag me-2"></i>Lihat Pesanan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2 text-muted">
+        <i class="bi bi-bag-check-fill text-primary"></i>
+        <small>© <span id="year"></span> Online Shop Pak Haji. All rights reserved.</small>
+      </div>
+      <div class="d-flex gap-3">
+      <a class="text-decoration-none" href="privacy.html">Kebijakan Privasi</a>
+      <a class="text-decoration-none" href="terms.html">Syarat & Ketentuan</a>
+      <a class="text-decoration-none" href="login.html">Masuk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL EDIT PROFIL -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content needs-validation" id="editForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="editLabel"><i class="bi bi-pencil-square me-2"></i>Edit Profil</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" class="form-control" id="nameInput" required>
+            <div class="invalid-feedback">Nama tidak boleh kosong.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="emailInput" required>
+            <div class="invalid-feedback">Masukkan email yang valid.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nomor Telepon</label>
+            <input type="tel" class="form-control" id="phoneInput" pattern="^[0-9+\s-]+$" required>
+            <div class="invalid-feedback">Masukkan nomor telepon yang valid.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Alamat</label>
+            <textarea class="form-control" id="addressInput" rows="2" required></textarea>
+            <div class="invalid-feedback">Alamat tidak boleh kosong.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KATA SANDI -->
+  <div class="modal fade" id="passwordModal" tabindex="-1" aria-labelledby="passwordLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content needs-validation" id="passwordForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="passwordLabel"><i class="bi bi-shield-lock me-2"></i>Ubah Kata Sandi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Sandi Saat Ini</label>
+            <input type="password" class="form-control" id="pwdCurrent" required>
+            <div class="invalid-feedback">Wajib diisi.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Sandi Baru</label>
+            <input type="password" class="form-control" id="pwdNew" minlength="8" required>
+            <div class="form-text">Minimal 8 karakter.</div>
+            <div class="invalid-feedback">Minimal 8 karakter.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Ulangi Sandi Baru</label>
+            <input type="password" class="form-control" id="pwdRepeat" minlength="8" required>
+            <div class="invalid-feedback">Ulangi sandi baru dengan benar.</div>
+          </div>
+          <div id="pwdAlert" class="alert alert-danger d-none py-2 px-3 small mb-0"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-danger" type="submit">Simpan Sandi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ALAMAT -->
+  <div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content needs-validation" id="addressForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="addressLabel"><i class="bi bi-geo-alt me-2"></i>Alamat</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="addrIndex">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label">Label</label>
+              <input type="text" id="addrLabel" class="form-control" placeholder="Rumah/Kantor" required>
+              <div class="invalid-feedback">Label wajib diisi.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Penerima</label>
+              <input type="text" id="addrRecipient" class="form-control" required>
+              <div class="invalid-feedback">Nama penerima wajib diisi.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Telepon</label>
+              <input type="tel" id="addrPhone" class="form-control" pattern="^[0-9+\s-]+$" required>
+              <div class="invalid-feedback">Nomor telepon tidak valid.</div>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label">Kode Pos</label>
+              <input type="text" id="addrPostcode" class="form-control" pattern="^[0-9]{5}$" placeholder="5 digit" required>
+              <div class="invalid-feedback">Kode pos 5 digit.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Alamat Lengkap</label>
+              <textarea id="addrFull" class="form-control" rows="2" required></textarea>
+              <div class="invalid-feedback">Alamat wajib diisi.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Kota/Kabupaten</label>
+              <input type="text" id="addrCity" class="form-control" required>
+              <div class="invalid-feedback">Kota/Kabupaten wajib diisi.</div>
+            </div>
+            <div class="col-12 form-check mt-2">
+              <input class="form-check-input" type="checkbox" id="addrPrimary">
+              <label class="form-check-label" for="addrPrimary">Jadikan alamat utama</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- OFFCANVAS CART -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasCartLabel"><i class="bi bi-cart3 me-2"></i>Keranjang</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItems" class="mb-3"></div>
+      <div class="mt-auto">
+        <div class="d-flex justify-content-between mb-2">
+          <strong>Total</strong>
+          <strong id="cartTotal">Rp0</strong>
+        </div>
+        <a href="checkout.html" class="btn btn-primary w-100 disabled" id="checkoutBtn"><i class="bi bi-bag-check me-1"></i>Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST: Notifikasi keranjang -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+    <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="cartToastMsg">Ditambahkan ke keranjang.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Tahun footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Avatar localStorage =====
+    const avatarEl = document.getElementById('avatar');
+    const avatarInput = document.getElementById('avatarInput');
+    const savedAvatar = localStorage.getItem('profile_avatar_dataurl');
+    if (savedAvatar) avatarEl.src = savedAvatar;
+    avatarInput.addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { avatarEl.src = r.result; try{localStorage.setItem('profile_avatar_dataurl', r.result)}catch{} };
+      r.readAsDataURL(f);
+    });
+
+    // ===== Data profil =====
+    const editForm = document.getElementById('editForm');
+    const bsModal = document.getElementById('editModal');
+    const initial = {
+      name: 'Syifa Almahdhori',
+      email: 'syifaalmahdhori@gmail.com',
+      phone: '+62 812-8091-9940',
+      address: 'Jl. Contoh No. 123, Bekasi, Indonesia'
+    };
+    const saved = JSON.parse(localStorage.getItem('profile_data') || 'null') || initial;
+
+    function getPrimaryAddressText(){
+      const addresses = JSON.parse(localStorage.getItem('addresses_data')||'[]');
+      const a = addresses.find(x=>x.primary);
+      return a ? `${a.full}, ${a.city} ${a.postcode} — ${a.recipient} (${a.phone})` : '';
+    }
+
+    function setProfileUI(p){
+      document.getElementById('nameText').textContent = p.name;
+      document.getElementById('emailText').textContent = p.email;
+      document.getElementById('nameDetail').textContent = p.name;
+      document.getElementById('emailDetail').textContent = p.email;
+      document.getElementById('phoneDetail').textContent = p.phone;
+      const mainAddr = getPrimaryAddressText() || p.address || 'Belum ada alamat';
+      document.getElementById('primaryAddress').textContent = mainAddr;
+    }
+    setProfileUI(saved);
+
+    bsModal.addEventListener('show.bs.modal', () => {
+      document.getElementById('nameInput').value = saved.name;
+      document.getElementById('emailInput').value = saved.email;
+      document.getElementById('phoneInput').value = saved.phone;
+      document.getElementById('addressInput').value = saved.address;
+      editForm.classList.remove('was-validated');
+    });
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!editForm.checkValidity()) { e.stopPropagation(); editForm.classList.add('was-validated'); return; }
+      const data = {
+        name: document.getElementById('nameInput').value.trim(),
+        email: document.getElementById('emailInput').value.trim(),
+        phone: document.getElementById('phoneInput').value.trim(),
+        address: document.getElementById('addressInput').value.trim()
+      };
+      try { localStorage.setItem('profile_data', JSON.stringify(data)); } catch{}
+      Object.assign(saved, data);
+      setProfileUI(saved);
+      bootstrap.Modal.getInstance(bsModal).hide();
+    });
+
+    // ===== Kata Sandi (DEMO) =====
+    const PWD_KEY = 'user_password';
+    const PWD_LAST_KEY = 'user_password_last_change';
+    if (!localStorage.getItem(PWD_KEY)) localStorage.setItem(PWD_KEY, '12345678'); // default demo
+    const lastChange = localStorage.getItem(PWD_LAST_KEY);
+    document.getElementById('pwdLastChange').textContent = lastChange ? new Date(parseInt(lastChange)).toLocaleString('id-ID') : '-';
+    const pwdForm = document.getElementById('passwordForm');
+    const pwdAlert = document.getElementById('pwdAlert');
+    document.getElementById('passwordModal').addEventListener('show.bs.modal', ()=>{
+      pwdForm.reset(); pwdForm.classList.remove('was-validated'); pwdAlert.classList.add('d-none');
+    });
+    pwdForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if (!pwdForm.checkValidity()) { e.stopPropagation(); pwdForm.classList.add('was-validated'); return; }
+      const current = document.getElementById('pwdCurrent').value;
+      const next = document.getElementById('pwdNew').value;
+      const repeat = document.getElementById('pwdRepeat').value;
+      const stored = localStorage.getItem(PWD_KEY);
+      if (current !== stored){ showPwdError('Sandi saat ini salah.'); return; }
+      if (next.length < 8){ showPwdError('Sandi baru minimal 8 karakter.'); return; }
+      if (next !== repeat){ showPwdError('Ulangan sandi baru tidak cocok.'); return; }
+      if (next === current){ showPwdError('Sandi baru tidak boleh sama dengan sandi lama.'); return; }
+      try{
+        localStorage.setItem(PWD_KEY, next);
+        const ts = Date.now();
+        localStorage.setItem(PWD_LAST_KEY, String(ts));
+        document.getElementById('pwdLastChange').textContent = new Date(ts).toLocaleString('id-ID');
+      }catch{}
+      bootstrap.Modal.getInstance(document.getElementById('passwordModal')).hide();
+    });
+    function showPwdError(msg){
+      pwdAlert.textContent = msg; pwdAlert.classList.remove('d-none');
+    }
+
+    // ===== Kelola Alamat =====
+    const ADDR_KEY = 'addresses_data';
+    let addresses = JSON.parse(localStorage.getItem(ADDR_KEY) || '[]');
+    if (addresses.length === 0){
+      addresses = [{
+        label:'Rumah', recipient:'Syifa Almahdhori', phone:'+62 812-8091-9940',
+        full:'Jl. Contoh No. 123', city:'Bekasi', postcode:'17121', primary:true
+      }];
+      localStorage.setItem(ADDR_KEY, JSON.stringify(addresses));
+    }
+    const addrListEl = document.getElementById('addressList');
+    const addrEmptyEl = document.getElementById('addressEmpty');
+
+    function renderAddresses(){
+      addrListEl.innerHTML = addresses.map((a,idx)=>`
+        <div class="border p-3 addr-card ${a.primary?'border-primary':''}">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <div class="fw-semibold">
+                ${a.label} ${a.primary?'<span class="badge bg-primary ms-1">Utama</span>':''}
+              </div>
+              <div class="small text-muted">${a.recipient} • ${a.phone}</div>
+              <div class="mt-1">${a.full}, ${a.city} ${a.postcode}</div>
+            </div>
+            <div class="btn-group">
+              ${a.primary ? '' : `<button class="btn btn-sm btn-outline-primary" onclick="setPrimary(${idx})"><i class="bi bi-check2-circle me-1"></i>Jadikan Utama</button>`}
+              <button class="btn btn-sm btn-outline-secondary" onclick="editAddress(${idx})"><i class="bi bi-pencil-square me-1"></i>Edit</button>
+              <button class="btn btn-sm btn-outline-danger" onclick="deleteAddress(${idx})"><i class="bi bi-trash me-1"></i>Hapus</button>
+              <button class="btn btn-sm btn-success" onclick="useForCheckout(${idx})"><i class="bi bi-box-arrow-in-right me-1"></i>Gunakan untuk Checkout</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      addrEmptyEl.classList.toggle('d-none', addresses.length>0);
+      document.getElementById('primaryAddress').textContent = getPrimaryAddressText() || 'Belum ada alamat';
+    }
+    function saveAddresses(){
+      localStorage.setItem(ADDR_KEY, JSON.stringify(addresses));
+      renderAddresses();
+    }
+    window.setPrimary = function(idx){
+      addresses = addresses.map((a,i)=>({...a, primary: i===idx}));
+      saveAddresses();
+    }
+    window.deleteAddress = function(idx){
+      if(!confirm('Hapus alamat ini?')) return;
+      const wasPrimary = !!addresses[idx].primary;
+      addresses.splice(idx,1);
+      if (wasPrimary && addresses[0]) addresses[0].primary = true;
+      saveAddresses();
+    }
+    window.editAddress = function(idx){
+      openAddressModal(addresses[idx], idx);
+    }
+    window.useForCheckout = function(idx){
+      try { localStorage.setItem('checkout_address_index', String(idx)); } catch(e){}
+      window.location.href = 'checkout.html';
+    };
+
+    const addrModalEl = document.getElementById('addressModal');
+    const addrForm = document.getElementById('addressForm');
+    function openAddressModal(data=null, index=null){
+      document.getElementById('addrIndex').value = index ?? '';
+      document.getElementById('addrLabel').value = data?.label || '';
+      document.getElementById('addrRecipient').value = data?.recipient || '';
+      document.getElementById('addrPhone').value = data?.phone || '';
+      document.getElementById('addrPostcode').value = data?.postcode || '';
+      document.getElementById('addrFull').value = data?.full || '';
+      document.getElementById('addrCity').value = data?.city || '';
+      document.getElementById('addrPrimary').checked = !!data?.primary;
+      addrForm.classList.remove('was-validated');
+      new bootstrap.Modal(addrModalEl).show();
+    }
+    window.openAddressModal = openAddressModal;
+
+    addrForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!addrForm.checkValidity()){ e.stopPropagation(); addrForm.classList.add('was-validated'); return; }
+      const idx = document.getElementById('addrIndex').value;
+      const item = {
+        label: document.getElementById('addrLabel').value.trim(),
+        recipient: document.getElementById('addrRecipient').value.trim(),
+        phone: document.getElementById('addrPhone').value.trim(),
+        postcode: document.getElementById('addrPostcode').value.trim(),
+        full: document.getElementById('addrFull').value.trim(),
+        city: document.getElementById('addrCity').value.trim(),
+        primary: document.getElementById('addrPrimary').checked
+      };
+      if (item.primary){ addresses = addresses.map(a=>({...a, primary:false})); }
+      if (idx===''){ addresses.push(item); } else { addresses[parseInt(idx,10)] = item; }
+      saveAddresses();
+      bootstrap.Modal.getInstance(addrModalEl).hide();
+    });
+
+    renderAddresses();
+
+    // ===== Navbar Search -> ke index + simpan query =====
+    function doSearch(){
+      const q = (document.getElementById('searchInput').value||'').trim();
+      try { localStorage.setItem('global_search_query', q); } catch(e){}
+      window.location.href = 'index.html#produk';
+    }
+    window.doSearch = doSearch;
+
+    // ===== Offcanvas Cart (UTILS LENGKAP) =====
+    const CART_KEY = 'cart_items';
+    const fmtRp = n => 'Rp' + (n||0).toLocaleString('id-ID');
+
+    function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||'[]'); }catch{ return []; } }
+    function saveCart(cart){ try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch{} }
+    function cartCount(items){ return items.reduce((s,i)=>s+i.qty,0); }
+    function cartTotal(items){ return items.reduce((s,i)=>s + (i.price*i.qty), 0); }
+
+    // FIX: sinkron badge mobile & desktop, ambil dari localStorage
+    function updateCartBadge(){
+      const items = loadCart();
+      const count = cartCount(items);
+      const badgeLg = document.getElementById('cartCount');   // desktop
+      const badgeSm = document.getElementById('cartCountSm'); // mobile
+      if (badgeLg) badgeLg.textContent = count;
+      if (badgeSm) badgeSm.textContent = count;
+    }
+
+    function renderCart(){
+      const cart = loadCart();
+      const list = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if(!list || !totalEl) return;
+
+      if(cart.length===0){
+        list.innerHTML = '<div class="text-center text-muted">Keranjang kosong</div>';
+        totalEl.textContent = 'Rp0';
+        if (checkoutBtn) checkoutBtn.classList.add('disabled');
+        return;
+      }
+
+      list.innerHTML = cart.map((i,idx)=>`
+        <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+          <div class="d-flex align-items-center gap-2">
+            ${i.img ? `<img src="${i.img}" alt="" class="rounded" style="width:44px;height:44px;object-fit:cover">` : ''}
+            <div>
+              <div class="fw-semibold">${i.name}</div>
+              <div class="small text-muted">${i.qty} × ${fmtRp(i.price)}</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, -1)"><i class="bi bi-dash"></i></button>
+            <span class="small text-muted">${i.qty}</span>
+            <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, 1)"><i class="bi bi-plus"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${idx})"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      `).join('');
+
+      totalEl.textContent = fmtRp(cartTotal(cart));
+      if (checkoutBtn) checkoutBtn.classList.remove('disabled');
+    }
+
+    function changeQty(index, delta){
+      const cart = loadCart();
+      if(!cart[index]) return;
+      cart[index].qty = Math.max(1, cart[index].qty + delta);
+      saveCart(cart); updateCartBadge(); renderCart();
+    }
+    function removeItem(index){
+      const cart = loadCart();
+      cart.splice(index,1);
+      saveCart(cart); updateCartBadge(); renderCart();
+    }
+    function clearCart(){
+      saveCart([]); updateCartBadge(); renderCart();
+    }
+    function showToast(msg='Ditambahkan ke keranjang.'){
+      const toastEl = document.getElementById('cartToast');
+      const msgEl = document.getElementById('cartToastMsg');
+      if (!toastEl || !msgEl) return;
+      msgEl.textContent = msg;
+      const toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+      toast.show();
+    }
+    /**
+     * Tambah ke keranjang
+     * @param {{id:string, name:string, price:number, img?:string}} item
+     * @param {number} qty
+     */
+    function addToCart(item, qty=1){
+      if(!item || !item.id){ console.warn('addToCart: butuh id'); return; }
+      const cart = loadCart();
+      const idx = cart.findIndex(p=>p.id===item.id);
+      if (idx>-1){
+        cart[idx].qty += qty;
+        if (item.img && !cart[idx].img) cart[idx].img = item.img;
+      } else {
+        cart.push({ id:item.id, name:item.name, price:Number(item.price)||0, qty:Math.max(1, qty), img:item.img||'' });
+      }
+      saveCart(cart); updateCartBadge(); renderCart();
+      showToast(`${item.name} ditambahkan ke keranjang`);
+    }
+    function buyNow(item, qty=1){
+      addToCart(item, qty);
+      window.location.href = 'checkout.html';
+    }
+
+    // Expose global
+    window.addToCart = addToCart;
+    window.buyNow = buyNow;
+    window.clearCart = clearCart;
+    window.changeQty = changeQty;
+    window.removeItem = removeItem;
+
+    // Init cart
+    updateCartBadge();
+    renderCart();
+
+    // Delegasi tombol .add-to-cart (jika ada)
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.add-to-cart');
+      if (!btn) return;
+      e.preventDefault();
+      addToCart({
+        id: btn.dataset.id,
+        name: btn.dataset.name,
+        price: Number(btn.dataset.price)||0,
+        img: btn.dataset.img || ''
+      }, Number(btn.dataset.qty)||1);
+    });
+  </script>
+</body>
+</html>

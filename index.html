@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+  <title>Online Shop Pak Haji — Beranda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    html,body{height:100%;background:#f8f9fa;overflow-x:hidden}
+
+    /* Navbar */
+    .navbar-brand i{color:var(--brand)}
+    .nav-cta .btn{border-radius:.75rem}
+
+    /* Hero Split */
+    .hero{min-height:68vh}
+    .hero-left{
+      background-image:url('image/poster.png');
+      background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:10px;
+      min-height:32vh;position:relative
+    }
+    .hero-left .overlay{position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.25))}
+    .hero-right{position:relative;display:flex;align-items:center}
+    .hero-card{background:#fff;border-radius:1rem;box-shadow:0 18px 45px rgba(0,0,0,.08);padding:2rem;max-width:560px;margin-inline:auto;position:relative;z-index:2}
+    .hero-title{font-weight:800}
+    .hero-sub{color:var(--muted)}
+    .btn-rounded{border-radius:.8rem}
+
+    /* Background floating icons */
+    .bg-icons{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform}
+    .bg-icon-wrap{position:absolute;will-change:transform;animation:driftX var(--dur,18s) cubic-bezier(.4,0,.2,1) var(--delay,0s) infinite alternate;transform:translate3d(0,0,0)}
+    .bg-icon{position:relative;color:var(--brand);opacity:.10;font-size:clamp(40px,5.2vw,76px);filter:drop-shadow(0 6px 10px rgba(13,110,253,.08));will-change:transform;animation:bobY calc(var(--dur,18s)*.65) cubic-bezier(.4,0,.2,1) var(--delay,0s) infinite alternate;transform:translate3d(0,0,0);text-shadow:0 0 6px rgba(13,110,253,.06)}
+    @keyframes driftX{from{transform:translate3d(calc(var(--dx,12px)*-1),0,0) rotate(0)}to{transform:translate3d(var(--dx,12px),0,0) rotate(var(--rot,4deg))}}
+    @keyframes bobY{from{transform:translate3d(0,calc(var(--dy,8px)*-1),0)}to{transform:translate3d(0,var(--dy,8px),0)}}
+    @media (prefers-reduced-motion:reduce){.bg-icon-wrap,.bg-icon{animation:none!important}}
+    @media (max-width:767.98px){.bg-icons{display:none}}
+
+    /* Sections */
+    .section{padding:64px 0}
+    .section-title{font-weight:800}
+    .category-card,.product-card{border-radius:1rem;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.06)}
+    .category-card .bi,.product-card .bi{color:var(--brand)}
+    .product-card img{aspect-ratio:4/3;object-fit:cover;border-top-left-radius:1rem;border-top-right-radius:1rem}
+    .badge-soft{background:rgba(13,110,253,.08);color:#0b5ed7}
+
+    .price{color:#0d6efd;font-weight:700}
+    .price-old{color:#6c757d;text-decoration:line-through}
+
+    /* Footer */
+    footer{background:#fff;border-top:1px solid #eef1f4}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <!-- BRAND -->
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <i class="bi bi-bag-check-fill"></i> Online Shop Pak Haji
+    </a>
+
+    <!-- MOBILE RIGHT: Cart + Burger (HANYA MOBILE) -->
+    <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+      <!-- Cart Mobile -->
+      <button class="btn btn-outline-secondary position-relative"
+              data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+        <i class="bi bi-cart3"></i>
+        <span id="cartCountSm" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+      </button>
+      <!-- Burger -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- MENU UTAMA -->
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center w-100">
+        <!-- Search -->
+        <li class="nav-item flex-grow-1 my-2 my-lg-0 mx-lg-3">
+          <form class="d-flex" role="search" onsubmit="event.preventDefault(); doSearch();">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="searchInput" class="form-control" type="search" placeholder="Cari produk, kategori, merek..." aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Cari</button>
+            </div>
+          </form>
+        </li>
+
+        <!-- Menu biasa -->
+        <li class="nav-item"><a class="nav-link" href="#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
+
+        <!-- Login -->
+        <li class="nav-item nav-cta ms-lg-3">
+          <a class="btn btn-outline-primary btn-rounded me-2" href="login.html">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+          </a>
+        </li>
+
+        <!-- Cart DESKTOP (disembunyikan di mobile) -->
+        <li class="nav-item ms-1 d-none d-lg-block">
+          <button class="btn btn-outline-secondary position-relative" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-label="Keranjang">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+          </button>
+        </li>
+
+        <!-- Akun -->
+        <li class="nav-item dropdown nav-cta ms-2">
+          <a class="btn btn-primary btn-rounded dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i>Akun
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">Profil Saya</a></li>
+            <li><a class="dropdown-item" href="orders.html">Pesanan Saya</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="login.html">Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PROMO RIBBON -->
+<div class="bg-primary text-white">
+  <div class="container py-2 d-flex flex-wrap justify-content-center gap-3 small">
+    <div><i class="bi bi-truck me-1"></i>Gratis ongkir min. Rp100rb</div>
+    <div><i class="bi bi-ticket-perforated me-1"></i>Voucher HEMAT20 untuk diskon 20%</div>
+    <div><i class="bi bi-shield-check me-1"></i>Belanja aman & garansi retur</div>
+  </div>
+</div>
+
+<!-- HERO SPLIT -->
+<section class="hero container-fluid py-4">
+  <div class="row g-0 align-items-stretch">
+    <div class="col-md-6 d-none d-md-block hero-left">
+      <div class="overlay"></div>
+    </div>
+    <div class="col-md-6 hero-right position-relative" id="heroRight">
+      <div class="bg-icons" id="bgIcons"></div>
+      <div class="hero-card">
+        <span class="badge badge-soft mb-2"><i class="bi bi-stars me-1"></i> Belanja Hemat, Amanah</span>
+        <h1 class="hero-title display-5 mb-2">Semua Kebutuhan Ada di <span class="text-primary">Pak Haji</span></h1>
+        <p class="hero-sub mb-4">Dari perlengkapan ibadah, fashion, hingga kebutuhan harian — kirim cepat dan aman ke seluruh Indonesia.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="#produk" class="btn btn-primary btn-rounded"><i class="bi bi-cart-plus me-2"></i>Belanja Sekarang</a>
+          <a href="register.html" class="btn btn-outline-primary btn-rounded"><i class="bi bi-person-plus me-2"></i>Daftar Akun</a>
+          <a href="add_product.html" class="btn btn-outline-secondary btn-rounded"><i class="bi bi-plus-circle me-2"></i>Tambah Produk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KATEGORI -->
+<section id="kategori" class="section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+      <h2 class="section-title m-0">Kategori Pilihan</h2>
+      <a href="#produk" class="small text-decoration-none">Lihat semua <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3 g-md-4">
+      <div class="col-6 col-md-3">
+        <div class="category-card p-4 text-center h-100">
+          <i class="bi bi-moon-stars fs-1"></i>
+          <h6 class="mt-3 mb-1">Perlengkapan Ibadah</h6>
+          <small class="text-muted">Sajadah, mukena, sarung</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="category-card p-4 text-center h-100">
+          <i class="bi bi-bag-heart fs-1"></i>
+          <h6 class="mt-3 mb-1">Fashion</h6>
+          <small class="text-muted">Busana muslim & kasual</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="category-card p-4 text-center h-100">
+          <i class="bi bi-house-heart fs-1"></i>
+          <h6 class="mt-3 mb-1">Kebutuhan Rumah</h6>
+          <small class="text-muted">Rumah tangga & dapur</small>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="category-card p-4 text-center h-100">
+          <i class="bi bi-lightning-charge fs-1"></i>
+          <h6 class="mt-3 mb-1">Elektronik</h6>
+          <small class="text-muted">Aksesoris & gadget</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK UNGGULAN (DINAMIS) -->
+<section id="produk" class="section pt-0">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+      <h2 class="section-title m-0">Produk Unggulan</h2>
+      <a href="product_list.html" class="small text-decoration-none">Lihat semua <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div id="productGrid" class="row g-3 g-md-4"></div>
+    <!-- Fallback kalau kosong -->
+    <div id="productEmpty" class="text-center text-muted py-4 d-none">
+      Belum ada produk publish. <a href="product_add.html">Tambah produk</a> untuk mulai menjual.
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" class="section pt-0">
+  <div class="container">
+    <div class="row g-3 g-md-4">
+      <div class="col-md-4">
+        <div class="category-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-shield-check fs-1"></i>
+            <div>
+              <h5 class="mb-1">Aman & Terpercaya</h5>
+              <p class="mb-0 text-muted">Transaksi dilindungi, kebijakan retur mudah, dan CS responsif.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="category-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-truck fs-1"></i>
+            <div>
+              <h5 class="mb-1">Pengiriman Cepat</h5>
+              <p class="mb-0 text-muted">Dukungan kurir kilat & pelacakan paket real-time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="category-card p-4 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <i class="bi bi-cash-coin fs-1"></i>
+            <div>
+              <h5 class="mb-1">Harga Bersahabat</h5>
+              <p class="mb-0 text-muted">Banyak diskon & bundle hemat tiap minggu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="section pt-0">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+      <h2 class="section-title m-0">Apa Kata Mereka</h2>
+      <a href="#" class="small text-decoration-none">Lihat semua <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3 g-md-4">
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <div class="mb-2 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="mb-3">Pengiriman cepat, barang sesuai deskripsi. Recommended!</p>
+          <div class="d-flex align-items-center gap-2">
+            <img src="https://via.placeholder.com/40" class="rounded-circle" alt="">
+            <div><strong>Rina</strong><div class="small text-muted">Jakarta</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <div class="mb-2 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="mb-3">Harganya ramah di kantong, kualitas oke. Bakal repeat order.</p>
+          <div class="d-flex align-items-center gap-2">
+            <img src="https://via.placeholder.com/40" class="rounded-circle" alt="">
+            <div><strong>Andi</strong><div class="small text-muted">Bandung</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <div class="mb-2 text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+          <p class="mb-3">CS responsif dan proses retur gampang. Mantap!</p>
+          <div class="d-flex align-items-center gap-2">
+            <img src="https://via.placeholder.com/40" class="rounded-circle" alt="">
+            <div><strong>Hani</strong><div class="small text-muted">Surabaya</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="py-5">
+  <div class="container">
+    <div class="p-4 p-md-5 bg-white rounded-4 shadow-sm d-flex flex-column flex-lg-row align-items-center gap-3">
+      <div class="flex-grow-1">
+        <h4 class="mb-1">Dapatkan Promo Terbaru</h4>
+        <div class="text-muted">Berlangganan newsletter kami. Bisa unsubscribe kapan saja.</div>
+      </div>
+      <form class="d-flex gap-2" onsubmit="event.preventDefault(); subscribeNewsletter();">
+        <input id="newsletterEmail" type="email" required class="form-control" placeholder="Email kamu">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-send me-1"></i>Langganan</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-4">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-2 text-muted">
+      <i class="bi bi-bag-check-fill text-primary"></i>
+      <small>© <span id="year"></span> Online Shop Pak Haji. All rights reserved.</small>
+    </div>
+    <div class="d-flex gap-3">
+      <a class="text-decoration-none" href="privacy.html">Kebijakan Privasi</a>
+      <a class="text-decoration-none" href="terms.html">Syarat & Ketentuan</a>
+      <a class="text-decoration-none" href="login.html">Masuk</a>
+    </div>
+  </div>
+</footer>
+
+<!-- OFFCANVAS CART -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCart" aria-labelledby="offcanvasCartLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasCartLabel"><i class="bi bi-cart3 me-2"></i>Keranjang</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <div id="cartItems" class="mb-3"></div>
+    <div class="mt-auto">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>Total</strong>
+        <strong id="cartTotal">Rp0</strong>
+      </div>
+      <a href="checkout.html" class="btn btn-primary w-100 disabled" id="checkoutBtn"><i class="bi bi-bag-check me-1"></i>Checkout</a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST SUKSES -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1200;">
+  <div id="toastCart" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body"><i class="bi bi-check-circle me-2"></i>Produk masuk keranjang</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="btnTop" class="btn btn-primary rounded-circle position-fixed" style="right:16px; bottom:16px; display:none;">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ===== Util & Tahun =====
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const fmtRp = n => 'Rp' + (n||0).toLocaleString('id-ID');
+  function doSearch(){
+    const q = (document.getElementById('searchInput').value||'').trim();
+    try { localStorage.setItem('global_search_query', q); } catch(e){}
+    location.hash = '#produk';
+    highlightSearch(q);
+  }
+
+  // ===== Floating icons (hero) =====
+  const ICONS=['bi-bag','bi-bag-heart','bi-moon-stars','bi-lightning-charge','bi-basket','bi-box','bi-truck','bi-cash-coin','bi-stars'];
+  const TOTAL=15, ROWS=3, COLS=3, MIN_DIST=80;
+  const heroRight=document.getElementById('heroRight'), bg=document.getElementById('bgIcons');
+  const rand=(min,max)=>Math.random()*(max-min)+min, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  function placeIcons(){
+    if(!bg||!heroRight) return; bg.innerHTML='';
+    const rRect=heroRight.getBoundingClientRect(), zoneW=rRect.width/COLS, zoneH=rRect.height/ROWS;
+    const zones=Array.from({length:ROWS*COLS},()=>0); let perZone=Math.floor(TOTAL/zones.length), sisa=TOTAL-perZone*zones.length; zones.fill(perZone); for(let i=0;i<zones.length&&sisa>0;i++,sisa--) zones[i]++;
+    const positions=[]; const canPlace=(x,y)=>!positions.some(p=>dist(p,{x,y})<MIN_DIST);
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const quota=zones[r*COLS+c]; if(!quota) continue;
+        const zx0=c*zoneW, zy0=r*zoneH, zx1=(c+1)*zoneW, zy1=(r+1)*zoneH;
+        const padX=Math.min(24,zoneW*.1), padY=Math.min(24,zoneH*.12);
+        let placed=0, tries=0;
+        while(placed<quota && tries<quota*140){
+          tries++; const x=rand(zx0+padX, zx1-padX), y=rand(zy0+padY, zy1-padY);
+          if(!canPlace(x,y)) continue;
+          const wrap=document.createElement('div'); wrap.className='bg-icon-wrap'; wrap.style.left=`${x}px`; wrap.style.top=`${y}px`;
+          const icon=document.createElement('i'); icon.className=`bg-icon bi ${ICONS[Math.floor(Math.random()*ICONS.length)]}`;
+          const baseSize=Math.min(Math.max(rRect.width*0.055,40),76); icon.style.fontSize=`${baseSize + rand(-4,9)}px`;
+          const dur=(rand(16,24)).toFixed(1)+'s', delay=(-rand(0,3)).toFixed(1)+'s';
+          wrap.style.setProperty('--dur',dur); wrap.style.setProperty('--delay',delay); wrap.style.setProperty('--dx', `${rand(8,16)}px`); wrap.style.setProperty('--rot', `${rand(2,5)}deg`);
+          icon.style.setProperty('--dur',dur); icon.style.setProperty('--delay',delay); icon.style.setProperty('--dy', `${rand(6,14)}px`);
+          wrap.appendChild(icon); bg.appendChild(wrap); positions.push({x,y}); placed++;
+        }
+      }
+    }
+  }
+  window.addEventListener('load', placeIcons);
+  let rz; window.addEventListener('resize',()=>{clearTimeout(rz); rz=setTimeout(placeIcons,250)});
+  const state={tx:0,ty:0,targetX:0,targetY:0}, strength=20, ease=.08;
+  heroRight.addEventListener('mousemove', (e)=>{ const rect=heroRight.getBoundingClientRect(); const nx=(e.clientX-rect.left)/rect.width-0.5; const ny=(e.clientY-rect.top)/rect.height-0.5; state.targetX=-nx*strength; state.targetY=-ny*strength; });
+  heroRight.addEventListener('mouseleave', ()=>{ state.targetX=0; state.targetY=0; });
+  (function raf(){ state.tx+=(state.targetX-state.tx)*ease; state.ty+=(state.targetY-state.ty)*ease; bg.style.transform=`translate(${state.tx}px,${state.ty}px)`; requestAnimationFrame(raf) })();
+
+  // ===== Keranjang (localStorage) =====
+  const CART_KEY='cart_items';
+  let cart = JSON.parse(localStorage.getItem(CART_KEY)||'[]');
+  function saveCart(){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+  function cartTotal(){ return cart.reduce((s,i)=>s + i.price*i.qty, 0); }
+  function updateCartBadge(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const badgeLg = document.getElementById('cartCount');   // desktop
+  const badgeSm = document.getElementById('cartCountSm'); // mobile
+  if (badgeLg) badgeLg.textContent = count;
+  if (badgeSm) badgeSm.textContent = count;
+}
+  function renderCart(){
+    const list=document.getElementById('cartItems'), totalEl=document.getElementById('cartTotal'), checkoutBtn=document.getElementById('checkoutBtn');
+    if(cart.length===0){ list.innerHTML='<div class="text-center text-muted">Keranjang kosong</div>'; totalEl.textContent='Rp0'; checkoutBtn.classList.add('disabled'); return; }
+    list.innerHTML = cart.map((i,idx)=>`
+      <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+        <div>
+          <div class="fw-semibold">${i.name}</div>
+          <div class="small text-muted">${i.qty} × ${fmtRp(i.price)}</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, -1)"><i class="bi bi-dash"></i></button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="changeQty(${idx}, 1)"><i class="bi bi-plus"></i></button>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${idx})"><i class="bi bi-trash"></i></button>
+        </div>
+      </div>`).join('');
+    totalEl.textContent = fmtRp(cartTotal());
+    checkoutBtn.classList.remove('disabled');
+  }
+  window.changeQty = (i,d)=>{ cart[i].qty = Math.max(1, cart[i].qty + d); saveCart(); updateCartBadge(); renderCart(); };
+  window.removeItem = (i)=>{ cart.splice(i,1); saveCart(); updateCartBadge(); renderCart(); };
+  updateCartBadge(); renderCart();
+
+  // Tambah ke keranjang (delegasi)
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.add-to-cart'); if(!btn) return;
+    if(btn.disabled) return;
+    const name = btn.dataset.name || 'Produk';
+    const price = parseInt(btn.dataset.price||'0',10);
+    const exist = cart.find(i=>i.name===name && i.price===price);
+    if(exist) exist.qty += 1; else cart.push({name, price, qty:1});
+    saveCart(); updateCartBadge();
+    const toastEl = document.getElementById('toastCart'); if (toastEl) new bootstrap.Toast(toastEl).show();
+  });
+
+  // ===== Produk dari localStorage =====
+  const GRID = document.getElementById('productGrid');
+  const EMPTY = document.getElementById('productEmpty');
+
+  function getProducts(){
+    try{ return JSON.parse(localStorage.getItem('products_data')||'[]'); }catch{ return []; }
+  }
+
+  function renderProducts(){
+    const all = getProducts();
+    // ambil hanya yang aktif/published & stok > 0 didahulukan
+    const publish = all.filter(p => (p.active === true) || (p.status === 'PUBLISHED'));
+    // sort terbaru
+    publish.sort((a,b)=> (b.createdAt||Date.parse(b.created_at||0)) - (a.createdAt||Date.parse(a.created_at||0)));
+    const list = publish.length ? publish.slice(0,12) : [];
+
+    if (list.length === 0){
+      // fallback 4 item statis (seperti versi lama)
+      GRID.innerHTML = `
+        ${buildStaticCard('image/sajadah.jpg','Sajadah Premium',149000,'Baru')}
+        ${buildStaticCard('image/mukena.jpg','Mukena Katun',199000,'Promo')}
+        ${buildStaticCard('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop','Sepatu Kasual',279000,'Best')}
+        ${buildStaticCard('image/blander.jpg','Blender Dapur',249000,'Hemat')}
+      `;
+      EMPTY.classList.add('d-none');
+      highlightFromGlobalQuery();
+      return;
+    }
+
+    GRID.innerHTML = list.map(p=>{
+      const img = (p.images && p.images[0]) || p.image || 'https://via.placeholder.com/800x600?text=Produk';
+      const disc = Number(p.discount||0);
+      const base = Number(p.price||0);
+      const final = Math.max(0, Math.round(base * (100 - disc)/100));
+      const stock = Number(p.stock||0);
+      const badge = disc>0 ? `<span class="badge bg-warning text-dark">-${disc}%</span>` : `<span class="badge bg-success">${stock>0?'Ready':'Habis'}</span>`;
+      const priceHtml = disc>0 ? `<div class="mb-1"><span class="price me-2">${fmtRp(final)}</span><span class="price-old small">${fmtRp(base)}</span></div>` : `<div class="price mb-1">${fmtRp(base)}</div>`;
+      const disabled = stock<=0 ? 'disabled' : '';
+      return `
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card h-100">
+          <img src="${img}" alt="${p.name||'Produk'}" class="w-100" loading="lazy" decoding="async"/>
+          <div class="p-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <h6 class="mb-1">${p.name||'Produk'}</h6>
+              ${badge}
+            </div>
+            ${priceHtml}
+            <button class="btn btn-sm btn-primary w-100 add-to-cart" ${disabled}
+              data-name="${(p.name||'Produk').replace(/"/g,'&quot;')}"
+              data-price="${final}">
+              <i class="bi bi-cart-plus me-1"></i>${stock>0?'Tambah ke Keranjang':'Stok Habis'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    EMPTY.classList.toggle('d-none', list.length>0);
+    highlightFromGlobalQuery();
+  }
+
+  function buildStaticCard(src, name, price, badgeLabel){
+    return `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="product-card h-100">
+        <img src="${src}" alt="${name}" class="w-100" loading="lazy" decoding="async"/>
+        <div class="p-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <h6 class="mb-1">${name}</h6>
+            <span class="badge ${badgeLabel==='Promo'?'bg-warning text-dark': badgeLabel==='Best'?'bg-info text-dark': badgeLabel==='Hemat'?'bg-secondary':'bg-success'}">${badgeLabel}</span>
+          </div>
+          <div class="price mb-2">${fmtRp(price)}</div>
+          <button class="btn btn-sm btn-primary w-100 add-to-cart" data-name="${name}" data-price="${price}">
+            <i class="bi bi-cart-plus me-1"></i>Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // Sorot hasil pencarian cepat
+  function highlightFromGlobalQuery(){
+    try{
+      const q = (localStorage.getItem('global_search_query')||'').trim().toLowerCase();
+      if(!q) return;
+      highlightSearch(q);
+      // opsional: kosongkan setelah dipakai
+      localStorage.removeItem('global_search_query');
+    }catch{}
+  }
+  function highlightSearch(q){
+    if(!q) return;
+    const cards = document.querySelectorAll('#productGrid .product-card');
+    let firstHit=null;
+    cards.forEach(card=>{
+      const txt = card.innerText.toLowerCase();
+      const hit = txt.includes(q);
+      card.style.outline = hit ? '2px solid #0d6efd' : '';
+      if(hit && !firstHit) firstHit = card;
+    });
+    if(firstHit) firstHit.scrollIntoView({behavior:'smooth', block:'nearest'});
+    setTimeout(()=> cards.forEach(c=>c.style.outline=''), 1400);
+  }
+
+  // ===== Newsletter & Back-to-top =====
+  function subscribeNewsletter(){
+    const em = document.getElementById('newsletterEmail');
+    if(!em.checkValidity()) { em.reportValidity(); return; }
+    alert('Terima kasih! Kamu sudah berlangganan: ' + em.value);
+    em.value='';
+  }
+  window.subscribeNewsletter = subscribeNewsletter;
+
+  const btnTop = document.getElementById('btnTop');
+  window.addEventListener('scroll', ()=>{ if (!btnTop) return; btnTop.style.display = (window.scrollY>400)?'block':'none'; });
+  btnTop?.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+  // ===== Init =====
+  // Lazy props untuk semua img
+  document.querySelectorAll('img').forEach(img=>{
+    if(!img.hasAttribute('loading')) img.setAttribute('loading','lazy');
+    if(!img.hasAttribute('decoding')) img.setAttribute('decoding','async');
+  });
+  renderProducts();
+</script>
+</body>
+</html>

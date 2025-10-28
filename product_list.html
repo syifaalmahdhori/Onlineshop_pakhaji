@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=0.8" />
+  <title>Daftar Produk — Online Shop Pak Haji</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root{ --brand:#0d6efd; --muted:#6c757d; }
+    html,body{background:#f8f9fa; overflow-x:hidden;}
+    .navbar-brand i{color:var(--brand)}
+    .nav-cta .btn{border-radius:.75rem}
+
+    .page-header{background:#fff;border-bottom:1px solid #eef1f4}
+    .card-elev{border-radius:1rem; background:#fff; box-shadow:0 10px 28px rgba(0,0,0,.06)}
+
+    .table-responsive::-webkit-scrollbar{height:8px}
+    .table-responsive::-webkit-scrollbar-thumb{background:#dee2e6;border-radius:8px}
+    .thumb{width:56px;height:56px;object-fit:cover;border-radius:.5rem;border:1px solid #eee}
+    .status-dot{inline-size:.5rem; block-size:.5rem; border-radius:50%; display:inline-block; margin-right:.4rem;}
+    .status-active{background:#16a34a}
+    .status-inactive{background:#9ca3af}
+
+    @media (max-width: 767.98px){
+      .hide-mobile{display:none;}
+    }
+  </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+      <i class="bi bi-bag-check-fill"></i> Online Shop Pak Haji
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center w-100">
+        <!-- Search global -->
+        <li class="nav-item flex-grow-1 my-2 my-lg-0 mx-lg-3">
+          <form class="d-flex" role="search" onsubmit="event.preventDefault(); doSearch();">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input id="searchInputNav" class="form-control" type="search" placeholder="Cari produk..." aria-label="Search">
+              <button class="btn btn-outline-primary" type="submit">Cari</button>
+            </div>
+          </form>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="index.html#kategori">Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#produk">Produk</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#keunggulan">Keunggulan</a></li>
+
+        <li class="nav-item nav-cta ms-lg-3">
+          <a class="btn btn-outline-primary btn-rounded me-2" href="login.html">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Masuk
+          </a>
+        </li>
+
+        <!-- Akun -->
+        <li class="nav-item dropdown nav-cta ms-2">
+          <a class="btn btn-primary btn-rounded dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle me-1"></i>Akun
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="profile.html">Profil Saya</a></li>
+            <li><a class="dropdown-item" href="orders.html">Pesanan Saya</a></li>
+            <li><a class="dropdown-item" href="product_add.html">Tambah Produk</a></li>
+            <li><a class="dropdown-item" href="product_list.html">List Produk</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="login.html">Keluar</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header py-3">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Beranda</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Daftar Produk</li>
+        </ol>
+      </nav>
+      <h1 class="h3 fw-bold m-0">Daftar Produk</h1>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="product_add.html" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Tambah Produk
+      </a>
+      <button id="btnExport" class="btn btn-outline-secondary">
+        <i class="bi bi-download me-1"></i> Ekspor JSON
+      </button>
+      <label class="btn btn-outline-secondary mb-0">
+        <i class="bi bi-upload me-1"></i> Impor JSON
+        <input id="importFile" type="file" accept="application/json" class="d-none">
+      </label>
+    </div>
+  </div>
+</div>
+
+<main class="container my-4 my-md-5">
+  <!-- FILTERS -->
+  <div class="card-elev p-3 p-md-4 mb-3">
+    <div class="row g-2 g-md-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label small text-muted">Cari</label>
+        <input id="q" type="text" class="form-control" placeholder="Nama/kategori/deskripsi…">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small text-muted">Kategori</label>
+        <select id="cat" class="form-select">
+          <option value="">Semua Kategori</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small text-muted">Status</label>
+        <select id="stat" class="form-select">
+          <option value="">Semua</option>
+          <option value="active">Aktif</option>
+          <option value="inactive">Nonaktif</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small text-muted">Urutkan</label>
+        <select id="sort" class="form-select">
+          <option value="createdAt_desc">Terbaru</option>
+          <option value="name_asc">Nama A-Z</option>
+          <option value="price_asc">Harga Termurah</option>
+          <option value="price_desc">Harga Termahal</option>
+          <option value="stock_desc">Stok Terbanyak</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="card-elev">
+    <!-- Desktop table -->
+    <div class="table-responsive hide-mobile">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width:72px;"></th>
+            <th>Produk</th>
+            <th>Kategori</th>
+            <th class="text-end" style="min-width:120px;">Harga</th>
+            <th class="text-center" style="min-width:90px;">Stok</th>
+            <th>Status</th>
+            <th class="text-end" style="min-width:180px;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="d-md-none p-3" id="cards"></div>
+
+    <!-- Empty -->
+    <div class="p-4 text-center d-none" id="empty">
+      <div class="display-6 mb-2">📦</div>
+      <h5 class="mb-1">Belum ada produk</h5>
+      <p class="text-muted mb-3">Tambah produk pertama kamu sekarang.</p>
+      <a href="product_add.html" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Tambah Produk</a>
+    </div>
+
+    <!-- Footer list: pagination -->
+    <div class="d-flex justify-content-between align-items-center p-3 border-top">
+      <div class="small text-muted">
+        Tampil
+        <select id="perPage" class="form-select form-select-sm d-inline-block" style="width:auto;">
+          <option>8</option>
+          <option>12</option>
+          <option selected>16</option>
+          <option>24</option>
+        </select>
+        item per halaman
+      </div>
+      <nav>
+        <ul class="pagination pagination-sm m-0" id="pager"></ul>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="viewLabel">Detail Produk</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="viewBody">Memuat…</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-4">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-2 text-muted">
+      <i class="bi bi-bag-check-fill text-primary"></i>
+      <small>© <span id="year"></span> Online Shop Pak Haji. All rights reserved.</small>
+    </div>
+    <div class="d-flex gap-3">
+      <a class="text-decoration-none" href="index.html">Beranda</a>
+      <a class="text-decoration-none" href="profile.html">Profil</a>
+      <a class="text-decoration-none" href="orders.html">Pesanan</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Tahun footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ====== Storage & Seed ======
+  const KEY = 'products_data';
+  const fmtRp = n => 'Rp ' + (n||0).toLocaleString('id-ID');
+
+  function seedIfEmpty(){
+    const cur = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (cur.length) return cur;
+    const seed = [
+      { id: 'PRD-'+Date.now(), name:'Sajadah Premium', price:149000, stock:15, category:'Perlengkapan Ibadah', active:true, createdAt: Date.now()-86400000*5, desc:'Sajadah tebal dan empuk.', image:'image/sajadah.jpg' },
+      { id: 'PRD-'+(Date.now()+1), name:'Mukena Katun', price:199000, stock:8, category:'Perlengkapan Ibadah', active:true, createdAt: Date.now()-86400000*3, desc:'Bahan adem & nyaman.', image:'image/mukena.jpg' },
+      { id: 'PRD-'+(Date.now()+2), name:'Sepatu Kasual', price:279000, stock:20, category:'Fashion', active:true, createdAt: Date.now()-86400000*2, desc:'Ringan & stylish.', image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'PRD-'+(Date.now()+3), name:'Blender Dapur', price:249000, stock:5, category:'Elektronik', active:false, createdAt: Date.now()-86400000*1, desc:'Pisau tajam, hemat listrik.', image:'image/blander.jpg' }
+    ];
+    localStorage.setItem(KEY, JSON.stringify(seed));
+    return seed;
+  }
+  let products = seedIfEmpty();
+
+  // ====== Filters & State ======
+  const qEl = document.getElementById('q');
+  const catEl = document.getElementById('cat');
+  const statEl = document.getElementById('stat');
+  const sortEl = document.getElementById('sort');
+  const perEl = document.getElementById('perPage');
+  let state = { page:1 };
+
+  // Populate category select from data
+  function refreshCategories(){
+    const cats = Array.from(new Set(products.map(p=>p.category).filter(Boolean))).sort();
+    catEl.innerHTML = '<option value="">Semua Kategori</option>' + cats.map(c=>`<option>${c}</option>`).join('');
+  }
+  refreshCategories();
+
+  // ====== Filtering + Sorting + Paging ======
+  function getFiltered(){
+    const q = (qEl.value||'').toLowerCase();
+    const c = catEl.value;
+    const s = statEl.value;
+
+    let list = products.filter(p=>{
+      if (c && p.category!==c) return false;
+      if (s==='active' && !p.active) return false;
+      if (s==='inactive' && p.active) return false;
+      if (q){
+        const hay = [p.name, p.category, p.desc].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    switch (sortEl.value){
+      case 'name_asc': list.sort((a,b)=>a.name.localeCompare(b.name)); break;
+      case 'price_asc': list.sort((a,b)=>a.price - b.price); break;
+      case 'price_desc': list.sort((a,b)=>b.price - a.price); break;
+      case 'stock_desc': list.sort((a,b)=>b.stock - a.stock); break;
+      default: // createdAt_desc
+        list.sort((a,b)=> (b.createdAt||0) - (a.createdAt||0));
+    }
+    return list;
+  }
+
+  function render(){
+    const list = getFiltered();
+    const per = parseInt(perEl.value, 10) || 16;
+    const pages = Math.max(1, Math.ceil(list.length / per));
+    if (state.page > pages) state.page = pages;
+    const start = (state.page - 1) * per;
+    const pageList = list.slice(start, start + per);
+
+    // empty state
+    document.getElementById('empty').classList.toggle('d-none', list.length>0);
+
+    // table
+    document.getElementById('tbody').innerHTML = pageList.map(p=>`
+      <tr>
+        <td><img class="thumb" src="${p.image || 'https://via.placeholder.com/56'}" alt=""></td>
+        <td>
+          <div class="fw-semibold">${p.name}</div>
+          <div class="small text-muted text-truncate" style="max-width:420px;">${p.desc||'-'}</div>
+        </td>
+        <td>${p.category||'-'}</td>
+        <td class="text-end">${fmtRp(p.price)}</td>
+        <td class="text-center">${p.stock ?? 0}</td>
+        <td>
+          <span class="status-dot ${p.active?'status-active':'status-inactive'}"></span>
+          ${p.active ? 'Aktif' : 'Nonaktif'}
+        </td>
+        <td class="text-end">
+          <div class="btn-group">
+            <button class="btn btn-sm btn-outline-secondary" onclick='viewProduct(${JSON.stringify(p.id)})'><i class="bi bi-eye me-1"></i>Lihat</button>
+            <a class="btn btn-sm btn-outline-primary" href="product_add.html?id=${encodeURIComponent(p.id)}"><i class="bi bi-pencil-square me-1"></i>Edit</a>
+            <button class="btn btn-sm ${p.active?'btn-outline-warning':'btn-outline-success'}" onclick='toggleActive(${JSON.stringify(p.id)})'>
+              <i class="bi ${p.active?'bi-pause-circle':'bi-play-circle'} me-1"></i>${p.active?'Nonaktifkan':'Aktifkan'}
+            </button>
+            <button class="btn btn-sm btn-outline-danger" onclick='removeProduct(${JSON.stringify(p.id)})'><i class="bi bi-trash me-1"></i>Hapus</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    // mobile cards
+    document.getElementById('cards').innerHTML = pageList.map(p=>`
+      <div class="border-bottom py-3">
+        <div class="d-flex gap-3">
+          <img class="thumb" src="${p.image || 'https://via.placeholder.com/56'}" alt="">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="fw-semibold">${p.name}</div>
+              <div class="small">${fmtRp(p.price)}</div>
+            </div>
+            <div class="small text-muted mb-1">${p.category||'-'} • Stok: ${p.stock ?? 0}</div>
+            <div class="small mb-2 text-truncate">${p.desc||'-'}</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-sm btn-outline-secondary" onclick='viewProduct(${JSON.stringify(p.id)})'><i class="bi bi-eye"></i></button>
+              <a class="btn btn-sm btn-outline-primary" href="product_add.html?id=${encodeURIComponent(p.id)}"><i class="bi bi-pencil-square"></i></a>
+              <button class="btn btn-sm ${p.active?'btn-outline-warning':'btn-outline-success'}" onclick='toggleActive(${JSON.stringify(p.id)})'><i class="bi ${p.active?'bi-pause-circle':'bi-play-circle'}"></i></button>
+              <button class="btn btn-sm btn-outline-danger" onclick='removeProduct(${JSON.stringify(p.id)})'><i class="bi bi-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // pagination
+    const pager = document.getElementById('pager');
+    pager.innerHTML = '';
+    const makeItem = (label, page, disabled=false, active=false)=>{
+      const li = document.createElement('li');
+      li.className = `page-item ${disabled?'disabled':''} ${active?'active':''}`;
+      const a = document.createElement('a');
+      a.className = 'page-link'; a.href='#'; a.textContent = label;
+      a.onclick = (e)=>{ e.preventDefault(); if(disabled) return; state.page = page; render(); };
+      li.appendChild(a);
+      return li;
+    }
+    pager.appendChild(makeItem('«', 1, state.page===1));
+    pager.appendChild(makeItem('‹', Math.max(1, state.page-1), state.page===1));
+    for (let i=1;i<=pages;i++){
+      if (i===1 || i===pages || Math.abs(i-state.page)<=1){
+        pager.appendChild(makeItem(String(i), i, false, i===state.page));
+      } else if ( (i===state.page-2 && i>1) || (i===state.page+2 && i<pages) ){
+        const li = document.createElement('li');
+        li.className = 'page-item disabled';
+        li.innerHTML = '<span class="page-link">…</span>';
+        pager.appendChild(li);
+      }
+    }
+    pager.appendChild(makeItem('›', Math.min(pages, state.page+1), state.page===pages));
+    pager.appendChild(makeItem('»', pages, state.page===pages));
+  }
+
+  function saveProducts(){
+    localStorage.setItem(KEY, JSON.stringify(products));
+  }
+
+  // ====== Actions ======
+  function removeProduct(id){
+    if (!confirm('Hapus produk ini?')) return;
+    products = products.filter(p=>p.id!==id);
+    saveProducts(); refreshCategories(); render();
+  }
+  function toggleActive(id){
+    const i = products.findIndex(p=>p.id===id);
+    if (i<0) return;
+    products[i].active = !products[i].active;
+    saveProducts(); render();
+  }
+  function viewProduct(id){
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    const body = `
+      <div class="row g-3">
+        <div class="col-md-5">
+          <img class="w-100 rounded border" style="object-fit:cover;aspect-ratio:1/1;" src="${p.image || 'https://via.placeholder.com/800x800'}" alt="">
+        </div>
+        <div class="col-md-7">
+          <h4 class="mb-1">${p.name}</h4>
+          <div class="mb-2">${p.active?'<span class="badge bg-success">Aktif</span>':'<span class="badge bg-secondary">Nonaktif</span>'}</div>
+          <div class="h5 text-primary mb-2">${fmtRp(p.price)}</div>
+          <div class="text-muted small mb-2">Kategori: <strong>${p.category||'-'}</strong></div>
+          <div class="text-muted small mb-2">Stok: <strong>${p.stock ?? 0}</strong></div>
+          <p class="mb-3">${p.desc||'-'}</p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-outline-primary" href="product_add.html?id=${encodeURIComponent(p.id)}"><i class="bi bi-pencil-square me-1"></i>Edit</a>
+            <button class="btn ${p.active?'btn-outline-warning':'btn-outline-success'}" onclick='toggleActive(${JSON.stringify(p.id)});bootstrap.Modal.getInstance(document.getElementById("viewModal")).hide();'>
+              <i class="bi ${p.active?'bi-pause-circle':'bi-play-circle'} me-1"></i>${p.active?'Nonaktifkan':'Aktifkan'}
+            </button>
+            <button class="btn btn-outline-danger" onclick='removeProduct(${JSON.stringify(p.id)});bootstrap.Modal.getInstance(document.getElementById("viewModal")).hide();'><i class="bi bi-trash me-1"></i>Hapus</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById('viewBody').innerHTML = body;
+    new bootstrap.Modal('#viewModal').show();
+  }
+  window.viewProduct = viewProduct;
+  window.removeProduct = removeProduct;
+  window.toggleActive = toggleActive;
+
+  // ====== Export / Import ======
+  document.getElementById('btnExport').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(products, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'products_export.json'; a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('importFile').addEventListener('change', (e)=>{
+    const f = e.target.files?.[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const data = JSON.parse(reader.result);
+        if (!Array.isArray(data)) throw new Error('Format tidak valid');
+        // Normalisasi ringan
+        products = data.map(p=>({
+          id: p.id || ('PRD-'+Math.random().toString(36).slice(2)),
+          name: p.name || '(Tanpa Nama)',
+          price: Number(p.price)||0,
+          stock: Number.isFinite(p.stock)? Number(p.stock) : 0,
+          category: p.category || '',
+          desc: p.desc || p.description || '',
+          image: p.image || '',
+          active: Boolean(p.active),
+          createdAt: p.createdAt || Date.now()
+        }));
+        saveProducts(); refreshCategories(); state.page=1; render();
+        alert('Impor produk selesai.');
+      }catch(err){
+        alert('Gagal impor: '+err.message);
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(f);
+  });
+
+  // ====== Events ======
+  [qEl, catEl, statEl, sortEl].forEach(el=> el.addEventListener('input', ()=>{ state.page=1; render(); }));
+  perEl.addEventListener('change', ()=>{ state.page=1; render(); });
+
+  // Navbar search -> fokus ke input utama
+  function doSearch(){
+    const q = (document.getElementById('searchInputNav').value||'').trim();
+    qEl.value = q;
+    state.page = 1;
+    render();
+  }
+  window.doSearch = doSearch;
+
+  // Init
+  render();
+</script>
+</body>
+</html>
