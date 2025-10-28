@@ -7,24 +7,43 @@ Dokumen ringkas untuk mengingat struktur, fitur, dan cara pakai proyek web stati
 > Catatan: Saat ini file HTML sudah **mandiri** (inline CSS/JS). Nanti kalau mau dirapikan, pindahkan script/style ke `assets/app.js` dan `assets/app.css`.
 / (root web)
 ├── index.html
+> 
 ├── profile.html
+
 ├── orders.html
+
 ├── checkout.html
+
 ├── login.html
+
 ├── register.html
+
 ├── product_add.html
+
 ├── product_list.html
+
 ├── privacy.html
+
 ├── terms.html
+
 ├── image/
+
 │ ├── poster.png
+
 │ ├── blander.jpg
+
 │ ├── sajadah.jpg
+
 │ ├── mukena.jpg
+
 │ └── profile.png
+
 └── assets/ (opsional jika mau pisah CSS/JS nanti)
+
 ├── app.css
+
 └── app.js
+
 ---
 
 ## 2) Halaman & Peran
@@ -129,4 +148,5 @@ data-id, data-name, data-price, data-img (opsional), data-qty (opsional).
         2. Badge keranjang tidak naik
             Panggil updateCartBadge() setelah addToCart, pastikan cart_items valid.
         3. Gambar tidak tampil
+
             Jika pakai file lokal, buka via server statis. Cek path image/....
